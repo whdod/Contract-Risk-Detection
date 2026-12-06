@@ -2,40 +2,40 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>계약안심 | OCR 테스트</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#172b35;font:15px/1.6 system-ui,sans-serif}main{max-width:920px;margin:auto;padding:32px 18px}h1{font-size:28px;margin:0}h2{font-size:18px;margin:0 0 12px}.tag{color:#087c69;font-weight:700;font-size:13px}section{background:#fff;border:1px solid #dce4e6;border-radius:16px;padding:22px;margin:18px 0}p{margin:8px 0}small{color:#52646d}label{display:block;font-weight:600;margin-bottom:8px}input[type=file]{width:100%;border:1px dashed #829b9c;padding:18px;border-radius:10px}button{border:0;border-radius:9px;background:#087c69;color:white;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;margin:8px 8px 0 0}button.secondary{background:#e8eeef;color:#243b43}button:disabled{opacity:.5;cursor:not-allowed}textarea{width:100%;min-height:240px;resize:vertical;padding:12px;border:1px solid #c8d4d8;border-radius:8px;font:14px/1.6 monospace}progress{width:100%;accent-color:#087c69}img{max-width:100%;max-height:420px;object-fit:contain;display:block;margin:auto}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.metrics div{background:#f0f5f4;border-radius:8px;padding:10px}.metrics b{display:block;font-size:19px}.note{color:#52646d;font-size:13px}#status{white-space:pre-wrap}#preview[hidden]{display:none}@media(max-width:520px){.metrics{grid-template-columns:1fr}section{padding:16px}}
+*{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#172b35;font:15px/1.6 system-ui,sans-serif}main{max-width:920px;margin:auto;padding:32px 18px}h1{font-size:28px;margin:0}h2{font-size:18px;margin:0 0 12px}.tag{color:#087c69;font-weight:700;font-size:13px}section{background:#fff;border:1px solid #dce4e6;border-radius:16px;padding:22px;margin:18px 0}p{margin:8px 0}small{color:#52646d}label{display:block;font-weight:600;margin-bottom:8px}input[type=file]{width:100%;border:1px dashed #829b9c;padding:18px;border-radius:10px}button{border:0;border-radius:9px;background:#087c69;color:white;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;margin:8px 8px 0 0}button.secondary{background:#e8eeef;color:#243b43}button:disabled{opacity:.5;cursor:not-allowed}textarea{width:100%;min-height:240px;resize:vertical;padding:12px;border:1px solid #c8d4d8;border-radius:8px;font:14px/1.6 monospace}progress{width:100%;accent-color:#087c69}img{max-width:100%;max-height:420px;object-fit:contain;display:block;margin:auto}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.metrics div{background:#f0f5f4;border-radius:8px;padding:10px}.metrics b{display:block;font-size:19px}.note{color:#52646d;font-size:13px}#status{white-space:pre-wrap}#preview[hidden]{display:none}#selectionFrame{position:relative;width:fit-content;max-width:100%;margin:12px auto;touch-action:none;user-select:none;cursor:crosshair}#selectionFrame[hidden]{display:none}#preview{max-height:800px;width:auto;height:auto;display:block;pointer-events:none}#regionRect{position:absolute;border:2px solid #087c69;background:#087c6922;pointer-events:none}#regionRect[hidden]{display:none}#regionOutput{min-height:130px}#regionOptions[hidden]{display:none}@media(max-width:520px){.metrics{grid-template-columns:1fr}section{padding:16px}}
 </style></head><body><main>
-<div class="tag">계약안심 · 개발용 STEP 01 · v0.2</div><h1>계약서 OCR 테스트</h1><p>계약서를 선택하고 브라우저에서 인식 결과를 확인하세요.</p>
-<section><h2>1. 파일 선택</h2><label for="file">계약서 이미지 또는 PDF (최대 20MB, PDF 10페이지)</label><input id="file" type="file" accept="image/jpeg,image/png,image/webp,application/pdf,.jpg,.jpeg,.png,.webp,.pdf"><p class="note">테스트는 개인정보가 가려진 파일을 권장합니다. 원본 및 OCR 결과를 전송하거나 DB에 저장하는 기능은 구현하지 않았습니다. OCR 라이브러리와 언어 모델은 외부 CDN에서 다운로드합니다.</p><p><label for="mode">인식 방식 (비교 테스트)</label><select id="mode" style="width:100%;padding:10px;border:1px solid #c8d4d8;border-radius:8px"><option value="baseline">A. 기존 방식 · 한국어+영어, 원본</option><option value="enhanced">B. 개선 실험 · 한국어, 확대 및 대비 보정, 자동 영역 분할</option><option value="block">C. 개선 실험 · 한국어, 확대 및 대비 보정, 단일 문단</option></select></p><p class="note">B는 전체 계약서, C는 특약을 따로 잘라낸 이미지에 적합한지 비교합니다. 개선 효과는 아직 검증 전입니다.</p><img id="preview" hidden alt="선택한 계약서 미리보기"><button id="run" disabled>문서 인식 시작</button><button id="clear" class="secondary">초기화 / 데이터 지우기</button><p id="status" role="status" aria-live="polite">파일을 선택해 주세요.</p><progress id="progress" max="1" value="0"></progress></section>
+<div class="tag">계약안심 · 개발용 STEP 01 · v0.3</div><h1>계약서 OCR 테스트</h1><p>계약서를 선택하고 브라우저에서 인식 결과를 확인하세요.</p>
+<section><h2>1. 파일 선택</h2><label for="file">계약서 이미지 또는 PDF (최대 20MB, PDF 10페이지)</label><input id="file" type="file" accept="image/jpeg,image/png,image/webp,application/pdf,.jpg,.jpeg,.png,.webp,.pdf"><p class="note">테스트는 개인정보가 가려진 파일을 권장합니다. 원본 및 OCR 결과를 전송하거나 DB에 저장하는 기능은 구현하지 않았습니다. OCR 라이브러리와 언어 모델은 외부 CDN에서 다운로드합니다.</p><p><label for="mode">인식 방식 (비교 테스트)</label><select id="mode" style="width:100%;padding:10px;border:1px solid #c8d4d8;border-radius:8px"><option value="baseline">A. 기존 방식 · 한국어+영어, 원본</option><option value="enhanced">B. 개선 실험 · 한국어, 확대 및 대비 보정, 자동 영역 분할</option><option value="block">C. 개선 실험 · 한국어, 확대 및 대비 보정, 단일 문단</option></select></p><p class="note">B는 전체 계약서, C는 특약을 따로 잘라낸 이미지에 적합한지 비교합니다. 개선 효과는 아직 검증 전입니다.</p><div id="selectionFrame" hidden><img id="preview" hidden alt="선택한 계약서 미리보기" draggable="false"><div id="regionRect" hidden></div></div><button id="run" disabled>문서 인식 시작</button><button id="clear" class="secondary">초기화 / 데이터 지우기</button><p id="status" role="status" aria-live="polite">파일을 선택해 주세요.</p><progress id="progress" max="1" value="0"></progress></section>
 <section><h2>2. 인식 결과</h2><div class="metrics"><div><small>소요 시간</small><b id="time">—</b></div><div><small>인식 글자 수</small><b id="count">—</b></div><div><small>OCR 엔진 신뢰도</small><b id="confidence">—</b></div></div><label for="output">추출된 텍스트</label><textarea id="output" readonly placeholder="인식 결과가 이곳에 나타납니다."></textarea><p class="note">신뢰도는 실제 정확도와 다릅니다. PDF 텍스트 직접 추출에는 OCR 신뢰도가 없습니다. 표 순서와 필기체는 틀릴 수 있습니다.</p></section>
-<section><h2>3. 정답 비교 (선택)</h2><label for="reference">개인정보가 제거된 테스트 문서의 정답 텍스트</label><textarea id="reference" placeholder="정답 원문을 입력하세요."></textarea><button id="compare" class="secondary">문자 오류율 계산</button><p id="score" role="status" class="note">공백을 제외한 편집 거리 기준으로 계산합니다.</p></section>
+<section id="regionOptions" hidden><h2>3. 표 또는 누락 영역 재인식 (실험)</h2><p>위 계약서 이미지에서 보증금·계약금·잔금·월세가 있는 표를 드래그해 선택하세요. 표 바깥의 문단은 제외하는 것이 좋습니다.</p><p id="regionStatus" class="note" role="status" aria-live="polite">선택된 영역 없음</p><label style="font-weight:400"><input type="checkbox" id="removeLines" checked> 긴 가로 표 선 제거 (실험)</label><button id="regionRun" disabled>선택 영역 인식</button><button id="regionReset" class="secondary">영역 선택 해제</button><p class="note">전체 문서 결과는 유지됩니다. 아래 결과는 별도로 원본과 대조하세요. 현재 영역 선택은 이미지 파일만 지원합니다.</p><label for="regionOutput">선택 영역 인식 결과</label><textarea id="regionOutput" readonly placeholder="표 영역의 인식 결과가 표시됩니다."></textarea></section><section><h2>4. 정답 비교 (선택)</h2><label for="reference">개인정보가 제거된 테스트 문서의 정답 텍스트</label><textarea id="reference" placeholder="정답 원문을 입력하세요."></textarea><button id="compare" class="secondary">문자 오류율 계산</button><p id="score" role="status" class="note">공백을 제외한 편집 거리 기준으로 계산합니다.</p></section>
 <p class="note">현재는 OCR 독립 테스트입니다. PII 마스킹, AI 분석, RAG는 아직 구현하지 않았습니다. 초기화 시 화면 데이터와 파일 참조를 제거합니다.</p></main>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/tesseract.min.js"></script>
 <script type="module">
 const el=id=>document.getElementById(id);
-let file=null, url=null, worker=null, busy=false, generation=0, pdfTask=null;
+let file=null, url=null, worker=null, busy=false, generation=0, pdfTask=null, region=null, anchor=null;
 const status=t=>el('status').textContent=t;
-function clean(){
+function clean(keepInput=false){
  generation++;busy=false;el('mode').disabled=false;
  if(worker){const w=worker;worker=null;w.terminate().catch(()=>{});}
  if(pdfTask){pdfTask.destroy().catch(()=>{});pdfTask=null;}
  if(url){URL.revokeObjectURL(url);url=null;}
- file=null;el('file').value='';el('preview').removeAttribute('src');el('preview').hidden=true;
+ file=null;if(!keepInput)el('file').value='';el('preview').removeAttribute('src');el('preview').hidden=true;el('selectionFrame').hidden=true;el('regionOptions').hidden=true;resetRegion();
  el('run').disabled=true;el('file').disabled=false;el('output').value='';el('reference').value='';
  for(const id of ['time','count','confidence'])el(id).textContent='—';
  el('progress').value=0;el('score').textContent='공백을 제외한 편집 거리 기준으로 계산합니다.';status('파일을 선택해 주세요.');
 }
-el('clear').onclick=clean;
+el('clear').onclick=()=>clean();
 el('file').onchange=()=>{
- const selected=el('file').files[0];clean();
+ const selected=el('file').files[0];clean(true);
  if(!selected)return;
  if(selected.size>20*1024*1024){status('20MB 이하의 파일을 선택해 주세요.');return;}
  if(!/\.(pdf|jpe?g|png|webp)$/i.test(selected.name)){status('지원하지 않는 파일 형식입니다.');return;}
- file=selected;status('선택: '+selected.name);if(!/\.pdf$/i.test(file.name)){url=URL.createObjectURL(file);el('preview').src=url;el('preview').hidden=false;}
+ file=selected;status('선택: '+selected.name);if(!/\.pdf$/i.test(file.name)){url=URL.createObjectURL(file);el('preview').src=url;el('preview').hidden=false;el('selectionFrame').hidden=false;el('regionOptions').hidden=false;}
  el('run').disabled=false;status('파일 준비 완료: '+selected.name+' · 문서 인식 시작을 눌러 주세요.');
 };
 el('run').onclick=async()=>{
  if(!file||busy)return;
- busy=true;el('run').disabled=true;el('file').disabled=true;
+ busy=true;el('run').disabled=true;el('file').disabled=true;el('regionRun').disabled=true;
  const id=++generation, selected=file, mode=el('mode').value, start=performance.now(), pages=[], conf=[];el('mode').disabled=true;
  let localWorker=null, task=null, pageIndex=0, pageCount=1;
  const active=()=>id===generation;
@@ -85,7 +85,69 @@ el('run').onclick=async()=>{
   ensure();const output=pages.map(p=>p.text).join('\n\n');
   el('output').value=output;el('time').textContent=((performance.now()-start)/1000).toFixed(1)+'초';el('count').textContent=Array.from(output.replace(/\s/g,'')).length.toLocaleString()+'자';el('confidence').textContent=conf.length?(conf.reduce((a,b)=>a+b,0)/conf.length).toFixed(1)+'%':'해당 없음';el('progress').value=1;status(output.trim()?'인식 완료 · '+mode+' · '+pages.map((p,i)=>(i+1)+'p: '+p.type).join(', '):'인식된 텍스트가 없습니다. 더 선명한 파일로 재시도해 주세요.');
  }catch(e){if(active())status('인식 실패: '+(e?.message||'알 수 없는 오류'));}
- finally{if(localWorker)try{await localWorker.terminate();}catch{}if(task)try{await task.destroy();}catch{}if(active()){worker=null;pdfTask=null;busy=false;el('run').disabled=!file;el('file').disabled=false;el('mode').disabled=false;}}
+ finally{if(localWorker)try{await localWorker.terminate();}catch{}if(task)try{await task.destroy();}catch{}if(active()){worker=null;pdfTask=null;busy=false;el('run').disabled=!file;el('file').disabled=false;el('mode').disabled=false;el('regionRun').disabled=!region;}}
+};
+function resetRegion(){
+ region=null;anchor=null;el('regionRect').hidden=true;el('regionRun').disabled=true;
+ el('regionOutput').value='';el('regionStatus').textContent='선택된 영역 없음';
+}
+el('regionReset').onclick=()=>{if(!busy)resetRegion();};
+const frame=el('selectionFrame');
+function point(e){const r=el('preview').getBoundingClientRect();return {x:Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y:Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))};}
+function drawRegion(){
+ if(!region)return;
+ const box=el('regionRect');box.hidden=false;
+ box.style.left=region.x*100+'%';box.style.top=region.y*100+'%';box.style.width=region.w*100+'%';box.style.height=region.h*100+'%';
+}
+frame.addEventListener('pointerdown',e=>{
+ if(busy||!file||!el('preview').naturalWidth||e.button!==0)return;
+ e.preventDefault();frame.setPointerCapture(e.pointerId);anchor=point(e);region={x:anchor.x,y:anchor.y,w:0,h:0};el('regionOutput').value='';el('regionRun').disabled=true;drawRegion();
+});
+frame.addEventListener('pointermove',e=>{
+ if(!anchor)return;const p=point(e);region={x:Math.min(p.x,anchor.x),y:Math.min(p.y,anchor.y),w:Math.abs(p.x-anchor.x),h:Math.abs(p.y-anchor.y)};drawRegion();
+});
+frame.addEventListener('pointerup',e=>{
+ if(!anchor)return;anchor=null;if(!region||region.w<.01||region.h<.01){resetRegion();return;}
+ el('regionRun').disabled=false;el('regionStatus').textContent='영역 선택 완료. 선택 영역 인식을 눌러 주세요.';
+});
+frame.addEventListener('pointercancel',()=>{if(anchor)resetRegion();});
+el('regionRun').onclick=async()=>{
+ if(!file||!region||busy||/\.pdf$/i.test(file.name))return;
+ const selected=file,r={...region},remove=el('removeLines').checked,id=++generation,start=performance.now();
+ const active=()=>generation===id;
+ const ensure=()=>{if(!active())throw Error('cancelled');};
+ busy=true;el('run').disabled=true;el('regionRun').disabled=true;el('file').disabled=true;el('mode').disabled=true;
+ el('regionOutput').value='';el('regionStatus').textContent='선택 영역 준비 중…';
+ let bm=null,canvas=null,localWorker=null;
+ try{
+  bm=await createImageBitmap(selected);ensure();
+  const x=Math.floor(r.x*bm.width),y=Math.floor(r.y*bm.height),w=Math.min(bm.width-x,Math.max(1,Math.ceil(r.w*bm.width))),h=Math.min(bm.height-y,Math.max(1,Math.ceil(r.h*bm.height)));
+  const scale=Math.min(3,3000/Math.max(w,h),Math.sqrt(8000000/(w*h)));
+  const pad=12;canvas=document.createElement('canvas');canvas.width=Math.ceil(w*scale)+pad*2;canvas.height=Math.ceil(h*scale)+pad*2;
+  const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.imageSmoothingQuality='high';ctx.drawImage(bm,x,y,w,h,pad,pad,canvas.width-pad*2,canvas.height-pad*2);bm.close();bm=null;
+  const img=ctx.getImageData(0,0,canvas.width,canvas.height),a=img.data,W=canvas.width,H=canvas.height;
+  for(let i=0;i<a.length;i+=4){const g=.299*a[i]+.587*a[i+1]+.114*a[i+2];const v=Math.max(0,Math.min(255,(g-128)*1.45+145));a[i]=a[i+1]=a[i+2]=v;}
+  let removed=0;
+  if(remove){
+   const minRun=Math.max(50,Math.floor((W-2*pad)*.50));
+   for(let yy=pad;yy<H-pad;yy++){
+    let begin=-1;
+    for(let xx=pad;xx<=W-pad;xx++){
+     const dark=xx<W-pad&&a[(yy*W+xx)*4]<145;
+     if(dark&&begin<0)begin=xx;
+     if(!dark&&begin>=0){if(xx-begin>=minRun){for(let k=begin;k<xx;k++){const j=(yy*W+k)*4;a[j]=a[j+1]=a[j+2]=255;}removed++;}begin=-1;}
+    }
+   }
+  }
+  ctx.putImageData(img,0,0);ensure();
+  if(!window.Tesseract)throw Error('OCR 라이브러리를 불러오지 못했습니다.');
+  localWorker=await Tesseract.createWorker('kor+eng',1,{cacheMethod:'none',logger:m=>{if(active())el('regionStatus').textContent='영역 OCR · '+m.status+(m.status==='recognizing text'?' '+Math.round(m.progress*100)+'%':'');}});
+  ensure();worker=localWorker;await localWorker.setParameters({tessedit_pageseg_mode:'6'});ensure();
+  const result=await localWorker.recognize(canvas);ensure();
+  el('regionOutput').value=result.data.text;
+  el('regionStatus').textContent='완료 · '+((performance.now()-start)/1000).toFixed(1)+'초 · 엔진 신뢰도 '+Number(result.data.confidence).toFixed(1)+'% · '+(remove?'가로 선 제거 적용 ('+removed+'개 긴 픽셀 구간)':'선 제거 미적용');
+ }catch(e){if(active())el('regionStatus').textContent='영역 인식 실패: '+(e?.message||'알 수 없는 오류');}
+ finally{if(bm)bm.close();if(canvas)canvas.width=canvas.height=0;if(localWorker)try{await localWorker.terminate();}catch{}if(active()){worker=null;busy=false;el('run').disabled=!file;el('regionRun').disabled=!region;el('file').disabled=false;el('mode').disabled=false;}}
 };
 el('compare').onclick=()=>{
  const normalize=s=>Array.from(s.normalize('NFC').replace(/\s/g,''));const a=normalize(el('reference').value),b=normalize(el('output').value);
