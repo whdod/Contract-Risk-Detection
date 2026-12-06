@@ -3,7 +3,7 @@ const {createHash,timingSafeEqual}=require('node:crypto');
 const {createLawClient}=require('../lib/law-api');
 const hash=s=>createHash('sha256').update(s).digest();
 let times=[];
-const errors=new Set(['LAW_API_NOT_CONFIGURED','INVALID_QUERY','INVALID_ID','LAW_CALL_BUDGET','LAW_UPSTREAM_FAILED','LAW_UPSTREAM_HTTP','LAW_EMPTY_RESPONSE','LAW_RESPONSE_TOO_LARGE','LAW_INVALID_JSON','LAW_SCHEMA_MISMATCH','NO_MATCH']);
+const errors=new Set(['LAW_API_NOT_CONFIGURED','INVALID_QUERY','INVALID_ID','LAW_CALL_BUDGET','LAW_UPSTREAM_FAILED','LAW_UPSTREAM_HTTP','LAW_EMPTY_RESPONSE','LAW_RESPONSE_TOO_LARGE','LAW_INVALID_JSON','LAW_SCHEMA_MISMATCH','NO_MATCH','LAW_AUTH_OR_REGISTRATION','LAW_PERMISSION_REQUIRED','LAW_UPSTREAM_LIMIT']);
 module.exports=async(req,res)=>{
  res.setHeader('Cache-Control','no-store, private');
  res.setHeader('X-Content-Type-Options','nosniff');
@@ -20,7 +20,7 @@ module.exports=async(req,res)=>{
  const now=Date.now();times=times.filter(t=>now-t<60000);if(times.length>=6)return fail(429,'TEST_RATE_LIMIT');times.push(now);
  const steps=[];
  const started=Date.now();
- const step=async(name,fn)=>{const t=Date.now();try{const v=await fn();steps.push({name,status:'pass',ms:Date.now()-t});return v}catch(e){steps.push({name,status:'fail',ms:Date.now()-t,error:errors.has(e.message)?e.message:'UNEXPECTED_ERROR'});throw e}};
+ const step=async(name,fn)=>{const t=Date.now();try{const v=await fn();steps.push({name,status:'pass',ms:Date.now()-t});return v}catch(e){steps.push({name,status:'fail',ms:Date.now()-t,error:errors.has(e.message)?e.message:'UNEXPECTED_ERROR',...(e.diagnostic?{diagnostic:e.diagnostic}:{})});throw e}};
  try{
   const c=createLawClient({oc:process.env.LAW_API_OC});
   let result;
