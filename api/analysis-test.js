@@ -1,0 +1,22 @@
+'use strict';
+const {createHash,timingSafeEqual}=require('node:crypto');
+const {generateSyntheticJson}=require('../lib/analysis-provider');
+const {fixture,validateFixtureOutput}=require('../lib/analysis-fixtures');
+const hash=s=>createHash('sha256').update(s).digest();
+let times=[];
+module.exports=async(req,res)=>{
+ res.setHeader('Cache-Control','no-store, private');res.setHeader('X-Content-Type-Options','nosniff');
+ const fail=(status,error)=>res.status(status).json({error,decisionAllowed:false});
+ if(req.method!=='POST')return fail(405,'POST_ONLY');
+ const access=process.env.OCR_TEST_ACCESS_CODE,supplied=req.headers['x-ocr-test-code'];
+ if(!access||access.length<20)return fail(503,'TEST_ACCESS_NOT_CONFIGURED');
+ if(typeof supplied!=='string'||supplied.length>256||!timingSafeEqual(hash(supplied),hash(access)))return fail(401,'INVALID_ACCESS_CODE');
+ if(req.headers['sec-fetch-site']&&req.headers['sec-fetch-site']!=='same-origin')return fail(403,'SAME_ORIGIN_REQUIRED');
+ const b=req.body;if(!b||Object.keys(b).length!==2||!['openai','gemini'].includes(b.provider)||!['issue','evaluation','scenario'].includes(b.stage))return fail(400,'INVALID_TEST_OPTIONS');
+ const now=Date.now();times=times.filter(t=>now-t<60000);if(times.length>=6)return fail(429,'TEST_RATE_LIMIT');times.push(now);
+ try{
+  const p=fixture(b.stage),r=await generateSyntheticJson({provider:b.provider,...p});
+  let checked;try{checked=validateFixtureOutput(b.stage,r.value)}catch(e){return res.status(422).json({status:'schema_rejected',provider:b.provider,stage:b.stage,model:r.model??r.requestedModel,ms:r.ms,usage:r.usage,error:/^(ISSUE|SEARCH|EVALUATION|SCENARIO|AI_FIXTURE)_[A-Z_]+$/.test(e.message)?e.message:'VALIDATION_FAILED',decisionAllowed:false})}
+  return res.status(200).json({status:'schema_pass',provider:b.provider,stage:b.stage,model:r.model??r.requestedModel,ms:r.ms,usage:r.usage,observations:checked.observations,details:checked,decisionAllowed:false,notice:'가상 데이터 기반 구조 시험. 실제 판례 검색/법률 해석 정확도 또는 전문가 검증을 의미하지 않음.'});
+ }catch(e){return fail(502,/^(AI_[A-Z_]+|AI_HTTP_\d{3}|OPENAI_KEY_NOT_CONFIGURED|GEMINI_KEY_NOT_CONFIGURED)$/.test(e.message)?e.message:'AI_TEST_FAILED')}
+};
