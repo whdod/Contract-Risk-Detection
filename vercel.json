@@ -11,6 +11,9 @@
     },
     "api/hybrid-test.js": {
       "maxDuration": 60
+    },
+    "api/precedent-test.js": {
+      "maxDuration": 60
     }
   }
 }
