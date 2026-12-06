@@ -1,0 +1,85 @@
+{
+  "version": "0.2-draft",
+  "status": "source_checked_not_legally_approved",
+  "purpose": "주택 임차인의 계약 전 권리·의무와 잠재적 불이익 확인. 판례는 발생확률의 근거가 아님.",
+  "lenses": [
+    {
+      "id": "validity",
+      "name": "약정의 법적 효력",
+      "basis": [
+        {
+          "type": "statute",
+          "reference": "민법 제105조",
+          "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0105&lsiSeq=284415&urlMode=lsScJoRltInfoR",
+          "chunkId": 40
+        },
+        {
+          "type": "statute",
+          "reference": "주택임대차보호법 제10조",
+          "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0010&lsiSeq=276291&urlMode=lsScJoRltInfoR",
+          "chunkId": 25
+        }
+      ],
+      "principle": "임의규정과 다른 약정의 허용 범위 및 임차인에게 불리한 주택임대차보호법 위반 약정의 효력 제한을 구별한다.",
+      "servicePurpose": "불리함과 법적 효력 제한을 혼동하지 않는다.",
+      "instruction": "어떤 권리·의무가 바뀌며 강행규정과 충돌하는지 질문으로 구성. 민법 제105조만으로 모든 약정의 유효성을 결론내리지 않는다."
+    },
+    {
+      "id": "interpretation",
+      "name": "계약 내용의 종합적 해석",
+      "basis": [
+        {
+          "type": "case",
+          "reference": "대법원 93다3103",
+          "url": "https://www.law.go.kr/LSW/precInfoP.do?evtNo=93%EB%8B%A43103"
+        }
+      ],
+      "principle": "명확한 객관적 문언을 우선하고, 불명확하면 경위·목적·관행 등을 고려하며 중대한 책임 부과는 엄격히 해석한다.",
+      "servicePurpose": "실제 계약 조항 간 연결과 책임 범위를 파악한다.",
+      "instruction": "일반조항과 특약의 동일한 의무·조건·상호참조를 연결. 연결 근거 없이 조항을 조합하지 않고 계약 외 사실은 미확인으로 남긴다."
+    },
+    {
+      "id": "applicability",
+      "name": "법률 적용 요건 및 예외",
+      "basis": [
+        {
+          "type": "case",
+          "reference": "대법원 94다34692·94다34708",
+          "url": "https://www.law.go.kr/LSW/precInfoP.do?evtNo=94%EB%8B%A434692%2C94%EB%8B%A434708"
+        }
+      ],
+      "principle": "수선책임 특약 사례에서 수선 범위의 명시 및 규모 등 구체적 사실에 따라 책임 판단이 달라질 수 있다.",
+      "servicePurpose": "문장 유사성이 아니라 법적으로 중요한 조건과 차이를 확인한다.",
+      "instruction": "관련 판례의 실제 법적 요건·사실관계·예외를 탐색할 질문으로 구성. 수선 사례를 모든 법률문제의 독립적 규범으로 일반화하지 않는다."
+    },
+    {
+      "id": "consequences",
+      "name": "계약 이행 과정의 법적 불이익",
+      "basis": [
+        {
+          "type": "statute",
+          "reference": "민법 제390조·제393조",
+          "url": "https://www.law.go.kr/lsLinkProc.do?chrClsCd=010202&datClsCd=010102&gubun=admRul&joNo=039000000%5E039100000%5E039300000%5E039600000%5E039800000&lsId=001691&lsNm=%EB%AF%BC%EB%B2%95&mode=10",
+          "chunkIds": [
+            39,
+            42
+          ]
+        },
+        {
+          "type": "case",
+          "reference": "대법원 2024다321973",
+          "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=615961"
+        }
+      ],
+      "principle": "채무불이행 손해배상에는 귀책, 손해 범위와 인과관계 등 요건이 중요하며 특별손해는 별도 요건이 있다.",
+      "servicePurpose": "계약 이행시 조건부 비용 및 주거상 불이익을 검토한다.",
+      "instruction": "계약상 명시된 효과와 장래 가정을 구별하고 관련 법적 요건을 질문으로 만든다. 판례 검증 전 손해나 위법을 확정하지 않는다."
+    }
+  ],
+  "limits": [
+    "네 관점은 법령이 정한 분류가 아니라 서비스 설계상의 분석 관점이다.",
+    "12개 위험 유형 및 68개 비활성 규칙을 변경하지 않는다.",
+    "특약의 비정형성만으로 위험을 결론내리지 않는다.",
+    "판례의 현재 유효성·개별 적용 및 전문가 검토는 별도."
+  ]
+}
