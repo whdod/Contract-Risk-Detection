@@ -10,7 +10,8 @@ function readResult(image){
    text:(c.cellTextLines??[]).map(l=>(l.cellWords??[]).map(w=>w.inferText??'').join(' ')).join('\n')
  }))}));
  const scores=fields.map(f=>f.inferConfidence).filter(n=>typeof n==='number'&&Number.isFinite(n));
- return {text,tables,confidence:scores.length?scores.reduce((a,b)=>a+b,0)/scores.length:null};
+ const tokens=fields.map(f=>({text:String(f.inferText??''),confidence:typeof f.inferConfidence==='number'&&Number.isFinite(f.inferConfidence)?f.inferConfidence:null,lineBreak:f.lineBreak===true,vertices:Array.isArray(f.boundingPoly?.vertices)?f.boundingPoly.vertices.filter(v=>Number.isFinite(v.x)&&Number.isFinite(v.y)).map(v=>({x:v.x,y:v.y})):[]}));
+ return {text,tables,tokens,confidence:scores.length?scores.reduce((a,b)=>a+b,0)/scores.length:null};
 }
 module.exports=async function(req,res){
  res.setHeader('Cache-Control','no-store, private');res.setHeader('X-Content-Type-Options','nosniff');
