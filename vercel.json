@@ -14,6 +14,9 @@
     },
     "api/precedent-test.js": {
       "maxDuration": 60
+    },
+    "api/analysis-test.js": {
+      "maxDuration": 60
     }
   }
 }
