@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>계약안심 | OCR 테스트</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#172b35;font:15px/1.6 system-ui,sans-serif}main{max-width:920px;margin:auto;padding:32px 18px}h1{font-size:28px;margin:0}h2{font-size:18px;margin:0 0 12px}.tag{color:#087c69;font-weight:700;font-size:13px}section{background:#fff;border:1px solid #dce4e6;border-radius:16px;padding:22px;margin:18px 0}p{margin:8px 0}small{color:#52646d}label{display:block;font-weight:600;margin-bottom:8px}input[type=file]{width:100%;border:1px dashed #829b9c;padding:18px;border-radius:10px}button{border:0;border-radius:9px;background:#087c69;color:white;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;margin:8px 8px 0 0}button.secondary{background:#e8eeef;color:#243b43}button:disabled{opacity:.5;cursor:not-allowed}textarea{width:100%;min-height:240px;resize:vertical;padding:12px;border:1px solid #c8d4d8;border-radius:8px;font:14px/1.6 monospace}progress{width:100%;accent-color:#087c69}img{max-width:100%;max-height:420px;object-fit:contain;display:block;margin:auto}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.metrics div{background:#f0f5f4;border-radius:8px;padding:10px}.metrics b{display:block;font-size:19px}.note{color:#52646d;font-size:13px}#status{white-space:pre-wrap}#preview[hidden]{display:none}@media(max-width:520px){.metrics{grid-template-columns:1fr}section{padding:16px}}
+</style></head><body><main>
+<div class="tag">계약안심 · 개발용 STEP 01</div><h1>계약서 OCR 테스트</h1><p>계약서를 선택하고 브라우저에서 인식 결과를 확인하세요.</p>
+<section><h2>1. 파일 선택</h2><label for="file">계약서 이미지 또는 PDF (최대 20MB, PDF 10페이지)</label><input id="file" type="file" accept="image/jpeg,image/png,image/webp,application/pdf,.jpg,.jpeg,.png,.webp,.pdf"><p class="note">테스트는 개인정보가 가려진 파일을 권장합니다. 원본 및 OCR 결과를 전송하거나 DB에 저장하는 기능은 구현하지 않았습니다. OCR 라이브러리와 언어 모델은 외부 CDN에서 다운로드합니다.</p><img id="preview" hidden alt="선택한 계약서 미리보기"><button id="run" disabled>문서 인식 시작</button><button id="clear" class="secondary">초기화 / 데이터 지우기</button><p id="status" role="status" aria-live="polite">파일을 선택해 주세요.</p><progress id="progress" max="1" value="0"></progress></section>
+<section><h2>2. 인식 결과</h2><div class="metrics"><div><small>소요 시간</small><b id="time">—</b></div><div><small>인식 글자 수</small><b id="count">—</b></div><div><small>OCR 엔진 신뢰도</small><b id="confidence">—</b></div></div><label for="output">추출된 텍스트</label><textarea id="output" readonly placeholder="인식 결과가 이곳에 나타납니다."></textarea><p class="note">신뢰도는 실제 정확도와 다릅니다. PDF 텍스트 직접 추출에는 OCR 신뢰도가 없습니다. 표 순서와 필기체는 틀릴 수 있습니다.</p></section>
+<section><h2>3. 정답 비교 (선택)</h2><label for="reference">개인정보가 제거된 테스트 문서의 정답 텍스트</label><textarea id="reference" placeholder="정답 원문을 입력하세요."></textarea><button id="compare" class="secondary">문자 오류율 계산</button><p id="score" role="status" class="note">공백을 제외한 편집 거리 기준으로 계산합니다.</p></section>
+<p class="note">현재는 OCR 독립 테스트입니다. PII 마스킹, AI 분석, RAG는 아직 구현하지 않았습니다. 초기화 시 화면 데이터와 파일 참조를 제거합니다.</p></main>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/tesseract.min.js"></script>
+<script type="module">
+const el=id=>document.getElementById(id);
+let file=null, url=null, worker=null, busy=false, generation=0, pdfTask=null;
+const status=t=>el('status').textContent=t;
+function clean(){
+ generation++;busy=false;
+ if(worker){const w=worker;worker=null;w.terminate().catch(()=>{});}
+ if(pdfTask){pdfTask.destroy().catch(()=>{});pdfTask=null;}
+ if(url){URL.revokeObjectURL(url);url=null;}
+ file=null;el('file').value='';el('preview').removeAttribute('src');el('preview').hidden=true;
+ el('run').disabled=true;el('file').disabled=false;el('output').value='';el('reference').value='';
+ for(const id of ['time','count','confidence'])el(id).textContent='—';
+ el('progress').value=0;el('score').textContent='공백을 제외한 편집 거리 기준으로 계산합니다.';status('파일을 선택해 주세요.');
+}
+el('clear').onclick=clean;
+el('file').onchange=()=>{
+ const selected=el('file').files[0];clean();
+ if(!selected)return;
+ if(selected.size>20*1024*1024){status('20MB 이하의 파일을 선택해 주세요.');return;}
+ if(!/\.(pdf|jpe?g|png|webp)$/i.test(selected.name)){status('지원하지 않는 파일 형식입니다.');return;}
+ file=selected;if(!/\.pdf$/i.test(file.name)){url=URL.createObjectURL(file);el('preview').src=url;el('preview').hidden=false;}
+ el('run').disabled=false;status('파일 준비 완료. 문서 인식 시작을 눌러 주세요.');
+};
+el('run').onclick=async()=>{
+ if(!file||busy)return;
+ busy=true;el('run').disabled=true;el('file').disabled=true;
+ const id=++generation, selected=file, start=performance.now(), pages=[], conf=[];
+ let localWorker=null, task=null, pageIndex=0, pageCount=1;
+ const active=()=>id===generation;
+ const ensure=()=>{if(!active())throw Error('cancelled');};
+ const getWorker=async()=>{
+  if(localWorker)return localWorker;
+  if(!window.Tesseract)throw Error('OCR 라이브러리를 불러오지 못했습니다. 인터넷 연결을 확인하세요.');
+  localWorker=await Tesseract.createWorker('kor+eng',1,{cacheMethod:'none',logger:m=>{if(active()){status('OCR '+(pageIndex+1)+'/'+pageCount+' · '+m.status);if(m.status==='recognizing text')el('progress').value=(pageIndex+m.progress)/pageCount;}}});
+  if(!active()){await localWorker.terminate();throw Error('cancelled');}
+  worker=localWorker;return localWorker;
+ };
+ const recognize=async image=>{
+  const w=await getWorker();ensure();const result=await w.recognize(image);ensure();
+  if(Number.isFinite(result.data.confidence))conf.push(result.data.confidence);
+  return result.data.text;
+ };
+ try{
+  el('output').value='';el('progress').value=0;status('문서 준비 중…');
+  if(/\.pdf$/i.test(selected.name)){
+   const base='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/';
+   const pdfjs=await import(base+'pdf.mjs');ensure();pdfjs.GlobalWorkerOptions.workerSrc=base+'pdf.worker.mjs';
+   const bytes=await selected.arrayBuffer();ensure();
+   task=pdfjs.getDocument({data:bytes,isEvalSupported:false,cMapUrl:'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/cmaps/',cMapPacked:true,standardFontDataUrl:'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/standard_fonts/'});pdfTask=task;
+   const doc=await task.promise;ensure();pageCount=doc.numPages;if(pageCount>10)throw Error('PDF는 최대 10페이지까지 테스트할 수 있습니다.');
+   for(pageIndex=0;pageIndex<pageCount;pageIndex++){
+    const page=await doc.getPage(pageIndex+1);ensure();status('PDF '+(pageIndex+1)+'/'+pageCount+' 페이지 처리 중…');
+    const content=await page.getTextContent();ensure();
+    const text=content.items.map(x=>('str' in x?x.str+(x.hasEOL?'\n':' '):'')).join('').trim();
+    if(text.replace(/\s/g,'').length>=30){pages.push({type:'PDF 텍스트 추출',text});}
+    else{const v0=page.getViewport({scale:1});const v=page.getViewport({scale:Math.min(3,2400/Math.max(v0.width,v0.height))});const canvas=document.createElement('canvas');canvas.width=Math.ceil(v.width);canvas.height=Math.ceil(v.height);await page.render({canvasContext:canvas.getContext('2d'),viewport:v}).promise;ensure();pages.push({type:'OCR',text:await recognize(canvas)});canvas.width=canvas.height=0;}
+    page.cleanup();el('progress').value=(pageIndex+1)/pageCount;
+   }
+  }else{pages.push({type:'OCR',text:await recognize(selected)});}
+  ensure();const output=pages.map(p=>p.text).join('\n\n');
+  el('output').value=output;el('time').textContent=((performance.now()-start)/1000).toFixed(1)+'초';el('count').textContent=Array.from(output.replace(/\s/g,'')).length.toLocaleString()+'자';el('confidence').textContent=conf.length?(conf.reduce((a,b)=>a+b,0)/conf.length).toFixed(1)+'%':'해당 없음';el('progress').value=1;status(output.trim()?'인식 완료 · '+pages.map((p,i)=>(i+1)+'p: '+p.type).join(', '):'인식된 텍스트가 없습니다. 더 선명한 파일로 재시도해 주세요.');
+ }catch(e){if(active())status('인식 실패: '+(e?.message||'알 수 없는 오류'));}
+ finally{if(localWorker)try{await localWorker.terminate();}catch{}if(task)try{await task.destroy();}catch{}if(active()){worker=null;pdfTask=null;busy=false;el('run').disabled=!file;el('file').disabled=false;}}
+};
+el('compare').onclick=()=>{
+ const normalize=s=>Array.from(s.normalize('NFC').replace(/\s/g,''));const a=normalize(el('reference').value),b=normalize(el('output').value);
+ if(!a.length||!b.length){el('score').textContent='정답 원문과 OCR 결과가 모두 필요합니다.';return;}
+ if(a.length*b.length>25000000){el('score').textContent='비교할 범위를 줄여 주세요.';return;}
+ let row=Array.from({length:b.length+1},(_,i)=>i);
+ for(let i=1;i<=a.length;i++){const next=[i];for(let j=1;j<=b.length;j++)next[j]=Math.min(row[j]+1,next[j-1]+1,row[j-1]+(a[i-1]!==b[j-1]?1:0));row=next;}
+ const d=row[b.length],cer=d/a.length;
+ el('score').textContent='문자 오류율(CER): '+(cer*100).toFixed(1)+'% · 편집 거리 '+d+' / 정답 '+a.length+'자 (삽입 오류가 많으면 100%를 초과할 수 있음)';
+};
+</script></body></html>
