@@ -8,6 +8,9 @@
   "functions": {
     "api/law-freshness.js": {
       "maxDuration": 60
+    },
+    "api/hybrid-test.js": {
+      "maxDuration": 60
     }
   }
 }
