@@ -224,7 +224,7 @@ function findTableCandidates(gray,W,H){
  const thin=lines.filter(l=>l.end-l.start<=Math.max(5,H*.006)), groups=[];
  for(let i=0;i<thin.length-1;i++){
   const p=thin[i],q=thin[i+1],top=p.end+1,bot=q.start-1,h=bot-top+1;
-  if(h<6||h>H*.12||Math.abs(p.l-q.l)>W*.035||Math.abs(p.r-q.r)>W*.035)continue;
+  if(h<6||h>Math.min(H*.6,W*.18)||Math.abs(p.l-q.l)>W*.035||Math.abs(p.r-q.r)>W*.035)continue;
   const l=Math.min(p.l,q.l),r=Math.max(p.r,q.r),tol=Math.max(5,Math.round(W*.009)),cols=[];
   for(let x=Math.max(0,l-tol);x<=Math.min(W-1,r+tol);x++){
    let n=0;for(let y=top;y<=bot;y++)if(gray[y*W+x]<threshold)n++;
@@ -267,7 +267,7 @@ el('autoTables').onclick=async()=>{
 };
 el('markCorners').onclick=()=>{
  if(busy||!workingImage)return;
- resetOverlays();resetRegion();marking=true;el('autoStatus').textContent='보정할 문서 또는 표의 네 꼭짓점을 시계 방향으로 선택하세요: 왼쪽 위 → 오른쪽 위 → 오른쪽 아래 → 왼쪽 아래.';
+ resetOverlays();resetRegion();marking=true;el('autoStatus').textContent='보정할 문서 또는 표의 테두리가 잘리지 않도록 네 꼭짓점 바로 바깥을 시계 방향으로 선택하세요: 왼쪽 위 → 오른쪽 위 → 오른쪽 아래 → 왼쪽 아래.';
 };
 el('restorePhoto').onclick=()=>{
  if(busy||!file)return;workingImage=file;setPreview(file);resetOverlays();resetRegion();el('output').value='';for(const k of ['time','count','confidence'])el(k).textContent='—';el('progress').value=0;el('score').textContent='공백을 제외한 편집 거리 기준으로 계산합니다.';status('원본 복원 완료');el('autoStatus').textContent='원본 이미지 복원 완료. 표 자동 탐지를 다시 실행할 수 있습니다.';
