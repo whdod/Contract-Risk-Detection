@@ -45,11 +45,11 @@ module.exports=async(req,res)=>{
   const rows=await Promise.all(NAMES.map(async name=>{
    const subset=targets.filter(t=>t.law_name===name);let result;
    try{if(!subset.length)throw Error('WATCH_EMPTY');result=await checkLaw({name,targets:subset,client:createLawClient({oc:process.env.LAW_API_OC}),today});}
-   catch(e){result={law_name:name,status:'error',future_versions:[],article_results:[],error_code:safeErrors.has(e.message)?e.message:'CHECK_FAILED'};}
+   catch(e){result={law_name:name,status:'error',future_versions:[],article_results:[],error_code:safeErrors.has(e.message)?e.message:'CHECK_FAILED',article_results:[{status:'error',stage:['version_list','article_document'].includes(e.lawStage)?e.lawStage:null,jo:/^\d{6}$/.test(e.jo??'')?e.jo:null,node:['조문','항','호','목'].includes(e.parseNode)?e.parseNode:null}]};}
    return makeRunRow(randomUUID(),checkedAt,result);
   }));
   await db('law_freshness_runs',null,rows);
-  const summary=rows.map(r=>({law:r.law_name,status:r.status,mst:r.observed_mst??null,effective:r.observed_effective??null,futureVersions:r.future_versions.length,checkedArticles:r.article_results.length,reviewArticles:r.article_results.filter(a=>a.status==='review_required').map(a=>({chunkId:a.chunk_id,jo:a.jo,contentChanged:a.content_changed,titleChanged:a.title_changed,versionChanged:a.version_changed,futureArticle:a.future_article})),error:r.error_code??null}));
+  const summary=rows.map(r=>({law:r.law_name,status:r.status,mst:r.observed_mst??null,effective:r.observed_effective??null,futureVersions:r.future_versions.length,checkedArticles:r.article_results.filter(a=>a.status!=='error').length,reviewArticles:r.article_results.filter(a=>a.status==='review_required').map(a=>({chunkId:a.chunk_id,jo:a.jo,contentChanged:a.content_changed,titleChanged:a.title_changed,versionChanged:a.version_changed,futureArticle:a.future_article})),error:r.error_code??null,...(r.status==='error'?{diagnostic:r.article_results[0]??null}:{})}));
   return res.status(rows.some(r=>r.status==='error')?502:200).json({checkedAt,stored:true,summary,notice:'법령 최신성 점검 기록. 변경 후보는 기존 법령을 자동 대체하지 않으며 법률 적용 검증은 별도 수행합니다.'});
  }catch(e){const code=/^DB_HTTP_\d{3}$/.test(e.message)?e.message:['DB_KEY_NOT_CONFIGURED','DB_BASELINE_INCOMPLETE'].includes(e.message)?e.message:'FRESHNESS_RUN_FAILED';return res.status(502).json({error:code,...(e.dbStage?{stage:e.dbStage,providerCode:e.providerCode??null}:{})});}
 };
