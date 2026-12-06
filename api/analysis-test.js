@@ -25,6 +25,9 @@ module.exports=async(req,res)=>{
   }
   const p=fixture(b.stage),r=await generateSyntheticJson({provider:b.provider,...p});
   let checked;try{checked=validateFixtureOutput(b.stage,r.value)}catch(e){return res.status(422).json({status:'schema_rejected',provider:b.provider,stage:b.stage,model:r.model??r.requestedModel,ms:r.ms,usage:r.usage,error:/^(ISSUE|SEARCH|EVALUATION|SCENARIO|AI_FIXTURE)_[A-Z_]+$/.test(e.message)?e.message:'VALIDATION_FAILED',decisionAllowed:false})}
-  return res.status(200).json({status:'schema_pass',provider:b.provider,stage:b.stage,model:r.model??r.requestedModel,ms:r.ms,usage:r.usage,observations:checked.observations,details:checked,decisionAllowed:false,notice:'가상 데이터 기반 구조 시험. 실제 판례 검색/법률 해석 정확도 또는 전문가 검증을 의미하지 않음.'});
+  const o=checked.observations;
+  const qualityChecks=b.stage==='issue'?{singleIssue:o.singleIssueFound,combinedIssue:o.combinedIssueFound,exceptionQueriesComplete:o.limitationPending.length===0&&checked.search.deferred.length===0}:b.stage==='evaluation'?{mainCaseDirect:o.directCandidateFound,exceptionIdentified:o.limitationFound,unrelatedExcluded:o.unrelatedExcluded,materialDifferenceRecognized:o.materialDifferenceRecognized,mainNotRankedBelowException:o.mainNotRankedBelowException}:{combinedDraft:o.combinedDraftFound,publicationBlocked:o.allDraftsBlocked};
+  const qualityPass=Object.values(qualityChecks).every(x=>x===true);
+  return res.status(200).json({status:'schema_pass',qualityStatus:qualityPass?'fixture_checks_pass':'fixture_checks_failed',qualityChecks,provider:b.provider,stage:b.stage,model:r.model??r.requestedModel,ms:r.ms,usage:r.usage,observations:o,details:checked,decisionAllowed:false,notice:'가상 데이터 기반 구조 시험. 실제 판례 검색/법률 해석 정확도 또는 전문가 검증을 의미하지 않음.'});
  }catch(e){return res.status(502).json({error:/^(AI_[A-Z_]+|AI_HTTP_\d{3}|OPENAI_KEY_NOT_CONFIGURED|GEMINI_KEY_NOT_CONFIGURED)$/.test(e.message)?e.message:'AI_TEST_FAILED',provider:b.provider,stage:b.stage,elapsedMs:Number.isFinite(e.elapsedMs)?e.elapsedMs:Date.now()-now,phase:e.phase??null,diagnostic:e.diagnostic??null,decisionAllowed:false})}
 };
