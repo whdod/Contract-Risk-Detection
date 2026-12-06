@@ -1,6 +1,6 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>계약안심 | CLOVA OCR 비교 테스트</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#172b35;font:15px/1.65 system-ui,sans-serif}main{max-width:920px;margin:auto;padding:28px 18px}section{background:white;border:1px solid #dce4e6;border-radius:16px;padding:22px;margin:18px 0}h1{margin:0;font-size:26px}h2{font-size:18px;margin:0 0 12px}p{margin:8px 0}label{display:block;margin:10px 0}input[type=file],input[type=password],textarea{width:100%;padding:12px;border:1px solid #bdcdd0;border-radius:8px;font:inherit}textarea{min-height:220px;resize:vertical}button{border:0;background:#087c69;color:white;padding:12px 18px;border-radius:8px;font:inherit;font-weight:700;margin:8px 8px 0 0;cursor:pointer}button.secondary{color:#243b43;background:#e8eeef}button:disabled{opacity:.5;cursor:not-allowed}a{color:#087c69}small,.note{color:#52646d;font-size:13px}.notice{border:1px solid #d1b36f;background:#fff9eb;padding:12px;border-radius:9px}img{max-width:100%;max-height:440px;display:block;margin:14px auto}img[hidden]{display:none}.metrics{display:flex;gap:10px;flex-wrap:wrap}.metrics>div{flex:1;min-width:120px;background:#f0f5f4;border-radius:8px;padding:10px}.metrics b{display:block;font-size:19px}table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0;table-layout:auto}td,th{border:1px solid #cbd5d8;padding:8px;text-align:left;overflow-wrap:anywhere}th{background:#f0f5f4}.tableWrap{overflow:auto}
-#maskPanel[hidden],#sendPreview[hidden]{display:none}#maskCanvas{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair;border:1px solid #bdcdd0}#maskList{display:grid;gap:6px}#maskList>div{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #e4eaeb;padding:5px 0}#maskList button{margin:0;padding:5px 10px}#sendPreview{max-height:none;width:100%;height:auto;border:1px solid #bdcdd0}.toolbar{display:flex;flex-wrap:wrap;gap:4px}.toolbar button{font-size:14px}#maskPanel p{font-size:14px}#maskCanvas[hidden]{display:none}#maskViewport{max-height:72vh;overflow:auto;border:1px solid #bdcdd0;overscroll-behavior:contain}#maskCanvas{max-width:none;border:0;touch-action:auto}#maskCanvas.editing{touch-action:none}#editControls button[aria-pressed=true]{outline:2px solid #087c69;outline-offset:2px;background:#087c69;color:#fff}#editControls button,#cameraButton{min-height:44px}#camera[hidden]{display:none}#maskList button{min-height:44px}@media(max-width:600px){main{padding:16px 10px}section{padding:14px}input,select,textarea{font-size:16px!important}.toolbar button{flex:1 1 120px}#maskViewport{max-height:65vh}}</style></head><body><main><small>계약안심 · STEP 01 · v0.10</small><h1>CLOVA OCR 비교 테스트</h1><p><a href="/">기존 브라우저 OCR 테스트로 돌아가기</a></p><section><h2>1. 테스트 계약서 등록</h2><p class="notice">이번 실험에서는 이미지가 Vercel 서버를 거쳐 네이버 클라우드 CLOVA OCR에 전송됩니다. 사전 마스킹 기능을 실험 중입니다. 자동 탐지는 누락될 수 있고 보안 검증은 아직 완료되지 않았으므로 가상 문서만 사용하세요. 실제 개인정보가 포함된 계약서는 등록하지 마세요.</p><label for="testMode">테스트 모드</label><select id="testMode" style="width:100%;padding:10px;border:1px solid #bdcdd0;border-radius:8px"><option value="local">실제 사진 마스킹 검증 · 외부 OCR 호출 차단</option><option value="synthetic">가상 문서 · CLOVA OCR 연동 검증</option></select><p class="note">실제 사진은 개인정보가 가려진 사본만 사용하세요. 로컬 모드에서는 CLOVA 호출이 비활성화됩니다. 실제 개인정보 처리에 대한 보안 검증은 아직 완료되지 않았습니다.</p><label for="file">JPG, PNG, WebP 또는 1페이지 PDF · 최대 20MB</label><input id="file" type="file" accept="image/jpeg,image/png,image/webp,application/pdf,.pdf"><input id="camera" type="file" accept="image/*" capture="environment" hidden><button id="cameraButton" class="secondary">카메라로 계약서 촬영</button><p class="note">종이를 평평하게 펴고 정면에서 촬영하세요. 글자가 선명하고 그림자가 없으며 문서 전체가 들어오도록 해 주세요. 카메라가 열리지 않으면 기본 카메라 앱으로 촬영한 후 파일을 선택하세요.</p><button id="sample" class="secondary">가상 개인정보 테스트 문서 불러오기</button><div id="maskPanel" hidden><h2 style="margin-top:18px">2. 개인정보를 먼저 보호할게요.</h2><p>계약 위험을 분석하는 데 필요하지 않은 개인정보를 가려 주세요. 자동 제안은 참고용이에요. 이름, 주민등록번호, 연락처, 계좌번호, 주소, 서명·인감·QR코드 및 특약 속 개인정보를 모두 확인해 주세요.</p><div class="toolbar"><button id="scan">개인정보 영역 자동 탐지</button><button id="undo" class="secondary">마지막 가림 해제</button><button id="removeAll" class="secondary">가림 전체 해제</button></div><p id="maskStatus" role="status" class="note">이미지에서 드래그하여 가릴 영역을 추가할 수 있어요.</p><p class="notice">자동 탐지는 계약 당사자의 인적사항을 영역 단위로, 특약 속 개인정보는 값 단위로 가릴 것을 제안합니다. 가려지지 않은 개인정보와 가려진 계약 조건을 직접 확인해 주세요. 서명·인감·QR코드도 확인해야 합니다.</p><div class="toolbar" id="editControls"><button id="pan" class="secondary" aria-pressed="true">화면 이동</button><button id="add" class="secondary" aria-pressed="false">가리기</button><button id="erase" class="secondary" aria-pressed="false">가림 지우기</button></div><div class="toolbar"><button id="zoomOut" class="secondary">축소 −</button><button id="zoomIn" class="secondary">확대 +</button><button id="zoomFit" class="secondary">전체 보기</button><span id="zoomLabel" style="align-self:center">100%</span></div><p id="editHint" class="note">화면 이동 모드: 손가락으로 문서를 이동하세요.</p><div id="maskViewport"><canvas id="maskCanvas" aria-label="가림 영역을 드래그하는 계약서 이미지"></canvas></div><label><input id="showOriginal" type="checkbox"> 원본 잠시 보기 (외부 전송되지 않음)</label><div id="maskList"></div><p class="note">마우스 또는 터치로 직접 가릴 영역을 지정하세요. 자동 제안이 계약 조건을 함께 가리면 삭제 후 필요한 영역만 다시 지정해 주세요. 원본은 변경하지 않습니다.</p><button id="makePreview">전송용 사본 만들기</button><p id="previewStatus" role="status" class="note">아직 전송용 사본을 생성하지 않았어요.</p><img id="sendPreview" hidden alt="실제 외부로 전송할 마스킹 이미지"><p class="note">가상 문서 모드에서는 위 사본만 CLOVA OCR에 전달됩니다. 로컬 검증 모드에서는 전송하지 않습니다. 가려야 할 내용이 남아 있거나 계약 조건이 잘렸다면 위쪽 가림 영역을 수정해 주세요.</p></div><label for="code">테스트 접근 코드</label><input type="password" id="code" autocomplete="off" maxlength="256" placeholder="Vercel에 등록한 OCR_TEST_ACCESS_CODE"><label><input type="checkbox" id="table"> 표 추출 포함 (추가 과금 가능)</label><label><input type="checkbox" id="consent"> 가상 테스트 문서이며, 전송용 사본에서 개인정보가 모두 제거됐는지 확인했고 외부 OCR 전송에 동의합니다.</label><button id="run" disabled> CLOVA OCR 실행</button><button id="clear" class="secondary">초기화 / 데이터 지우기</button><p id="status" role="status" aria-live="polite">파일을 선택해 주세요.</p></section><section><h2>3. 인식 결과</h2><div class="metrics"><div><small>총 소요 시간</small><b id="time">—</b></div><div><small>인식 글자 수</small><b id="count">—</b></div><div><small>평균 인식 신뢰도</small><b id="confidence">—</b></div></div><label for="output">추출 텍스트</label><textarea id="output" readonly></textarea><p class="note">평균 신뢰도는 실제 문자 정확도가 아닙니다. 텍스트는 서버 응답 순서대로 표시합니다.</p><h2>4. 표 추출 결과</h2><p id="tableStatus" class="note">아직 결과가 없습니다.</p><div id="tables"></div></section><p class="note">테스트 파일과 결과를 저장하는 DB, 브라우저 저장소, 파일 업로드 저장 기능은 구현하지 않았습니다. 서버 및 제공사 로그·외부 처리 정책은 별도 검증이 필요합니다.</p></main><script src="https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/tesseract.min.js"></script><script type="module">
+#maskPanel[hidden],#sendPreview[hidden]{display:none}#maskCanvas{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair;border:1px solid #bdcdd0}#maskList{display:grid;gap:6px}#maskList>div{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #e4eaeb;padding:5px 0}#maskList button{margin:0;padding:5px 10px}#sendPreview{max-height:none;width:100%;height:auto;border:1px solid #bdcdd0}.toolbar{display:flex;flex-wrap:wrap;gap:4px}.toolbar button{font-size:14px}#maskPanel p{font-size:14px}#maskCanvas[hidden]{display:none}#maskViewport{max-height:72vh;overflow:auto;border:1px solid #bdcdd0;overscroll-behavior:contain}#maskCanvas{max-width:none;border:0;touch-action:auto}#maskCanvas.editing{touch-action:none}#editControls button[aria-pressed=true]{outline:2px solid #087c69;outline-offset:2px;background:#087c69;color:#fff}#editControls button,#cameraButton{min-height:44px}#camera[hidden]{display:none}#maskList button{min-height:44px}@media(max-width:600px){main{padding:16px 10px}section{padding:14px}input,select,textarea{font-size:16px!important}.toolbar button{flex:1 1 120px}#maskViewport{max-height:65vh}}</style></head><body><main><small>계약안심 · STEP 01 · v0.11</small><h1>CLOVA OCR 비교 테스트</h1><p><a href="/">기존 브라우저 OCR 테스트로 돌아가기</a></p><section><h2>1. 테스트 계약서 등록</h2><p class="notice">이번 실험에서는 이미지가 Vercel 서버를 거쳐 네이버 클라우드 CLOVA OCR에 전송됩니다. 사전 마스킹 기능을 실험 중입니다. 자동 탐지는 누락될 수 있고 보안 검증은 아직 완료되지 않았으므로 가상 문서만 사용하세요. 실제 개인정보가 포함된 계약서는 등록하지 마세요.</p><label for="testMode">테스트 모드</label><select id="testMode" style="width:100%;padding:10px;border:1px solid #bdcdd0;border-radius:8px"><option value="local">실제 사진 마스킹 검증 · 외부 OCR 호출 차단</option><option value="synthetic">가상 문서 · CLOVA OCR 연동 검증</option></select><p class="note">실제 사진은 개인정보가 가려진 사본만 사용하세요. 로컬 모드에서는 CLOVA 호출이 비활성화됩니다. 실제 개인정보 처리에 대한 보안 검증은 아직 완료되지 않았습니다.</p><label for="file">JPG, PNG, WebP 또는 1페이지 PDF · 최대 20MB</label><input id="file" type="file" accept="image/jpeg,image/png,image/webp,application/pdf,.pdf"><input id="camera" type="file" accept="image/*" capture="environment" hidden><button id="cameraButton" class="secondary">카메라로 계약서 촬영</button><p class="note">종이를 평평하게 펴고 정면에서 촬영하세요. 글자가 선명하고 그림자가 없으며 문서 전체가 들어오도록 해 주세요. 카메라가 열리지 않으면 기본 카메라 앱으로 촬영한 후 파일을 선택하세요.</p><button id="sample" class="secondary">가상 개인정보 테스트 문서 불러오기</button><div id="maskPanel" hidden><h2 style="margin-top:18px">2. 개인정보를 먼저 보호할게요.</h2><p>계약 위험을 분석하는 데 필요하지 않은 개인정보를 가려 주세요. 자동 제안은 참고용이에요. 이름, 주민등록번호, 연락처, 계좌번호, 주소, 서명·인감·QR코드 및 특약 속 개인정보를 모두 확인해 주세요.</p><div class="toolbar"><button id="scan">개인정보 영역 자동 탐지</button><button id="undo" class="secondary">마지막 가림 해제</button><button id="removeAll" class="secondary">가림 전체 해제</button></div><p id="maskStatus" role="status" class="note">이미지에서 드래그하여 가릴 영역을 추가할 수 있어요.</p><p class="notice">자동 탐지는 문서 전체에서 인적사항이 밀집한 구간을 찾아 영역 단위로, 특약 속 개인정보는 값 단위로 가릴 것을 제안합니다. 가려지지 않은 개인정보와 가려진 계약 조건을 직접 확인해 주세요. 서명·인감·QR코드도 확인해야 합니다.</p><div class="toolbar" id="editControls"><button id="pan" class="secondary" aria-pressed="true">화면 이동</button><button id="add" class="secondary" aria-pressed="false">가리기</button><button id="erase" class="secondary" aria-pressed="false">가림 지우기</button></div><div class="toolbar"><button id="zoomOut" class="secondary">축소 −</button><button id="zoomIn" class="secondary">확대 +</button><button id="zoomFit" class="secondary">전체 보기</button><span id="zoomLabel" style="align-self:center">100%</span></div><p id="editHint" class="note">화면 이동 모드: 손가락으로 문서를 이동하세요.</p><div id="maskViewport"><canvas id="maskCanvas" aria-label="가림 영역을 드래그하는 계약서 이미지"></canvas></div><label><input id="showOriginal" type="checkbox"> 원본 잠시 보기 (외부 전송되지 않음)</label><div id="maskList"></div><p class="note">마우스 또는 터치로 직접 가릴 영역을 지정하세요. 자동 제안이 계약 조건을 함께 가리면 삭제 후 필요한 영역만 다시 지정해 주세요. 원본은 변경하지 않습니다.</p><button id="makePreview">전송용 사본 만들기</button><p id="previewStatus" role="status" class="note">아직 전송용 사본을 생성하지 않았어요.</p><img id="sendPreview" hidden alt="실제 외부로 전송할 마스킹 이미지"><p class="note">가상 문서 모드에서는 위 사본만 CLOVA OCR에 전달됩니다. 로컬 검증 모드에서는 전송하지 않습니다. 가려야 할 내용이 남아 있거나 계약 조건이 잘렸다면 위쪽 가림 영역을 수정해 주세요.</p></div><label for="code">테스트 접근 코드</label><input type="password" id="code" autocomplete="off" maxlength="256" placeholder="Vercel에 등록한 OCR_TEST_ACCESS_CODE"><label><input type="checkbox" id="table"> 표 추출 포함 (추가 과금 가능)</label><label><input type="checkbox" id="consent"> 가상 테스트 문서이며, 전송용 사본에서 개인정보가 모두 제거됐는지 확인했고 외부 OCR 전송에 동의합니다.</label><button id="run" disabled> CLOVA OCR 실행</button><button id="clear" class="secondary">초기화 / 데이터 지우기</button><p id="status" role="status" aria-live="polite">파일을 선택해 주세요.</p></section><section><h2>3. 인식 결과</h2><div class="metrics"><div><small>총 소요 시간</small><b id="time">—</b></div><div><small>인식 글자 수</small><b id="count">—</b></div><div><small>평균 인식 신뢰도</small><b id="confidence">—</b></div></div><label for="output">추출 텍스트</label><textarea id="output" readonly></textarea><p class="note">평균 신뢰도는 실제 문자 정확도가 아닙니다. 텍스트는 서버 응답 순서대로 표시합니다.</p><h2>4. 표 추출 결과</h2><p id="tableStatus" class="note">아직 결과가 없습니다.</p><div id="tables"></div></section><p class="note">테스트 파일과 결과를 저장하는 DB, 브라우저 저장소, 파일 업로드 저장 기능은 구현하지 않았습니다. 서버 및 제공사 로그·외부 처리 정책은 별도 검증이 필요합니다.</p></main><script src="https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/tesseract.min.js"></script><script type="module">
 const el=id=>document.getElementById(id);
 let source=null,masks=[],previewBlob=null,previewUrl=null,busy=false,controller=null,gen=0,drag=null,worker=null,editMode='pan',zoom=1;
 const say=t=>el('status').textContent=t;
@@ -86,39 +86,70 @@ mc.onlostpointercapture=e=>{if(drag&&drag.id===e.pointerId){drag=null;draw();}};
 el('showOriginal').onchange=()=>{el('consent').checked=false;draw();sync();};
 el('undo').onclick=()=>{if(!busy&&masks.length){masks.pop();changed();}};
 el('removeAll').onclick=()=>{if(!busy){masks=[];changed();}};
-function partyRegion(data,W,H){
+function partyRegions(data,W,H){
  const lines=[];
  for(const block of data.blocks||[])for(const para of block.paragraphs||[])for(const line of para.lines||[]){
   const words=(line.words||[]).filter(w=>w.bbox&&[w.bbox.x0,w.bbox.x1,w.bbox.y0,w.bbox.y1].every(Number.isFinite)&&typeof w.text==='string');
   if(!words.length)continue;
   const compact=words.map(w=>w.text).join('').normalize('NFKC').replace(/\s/g,'');
   const top=Math.min(...words.map(w=>w.bbox.y0)),bottom=Math.max(...words.map(w=>w.bbox.y1));
-  if(top<0||bottom>H||bottom<=top)continue;
+  if(!compact||top<0||bottom>H||bottom<=top)continue;
   lines.push({compact,top,bottom});
  }
- lines.sort((a,b)=>a.top-b.top);
- const lower=lines.filter(l=>l.top>=H*.46);
- const declaration=l=>/(?:본.{0,5}계약.{0,9}(?:증명|좀명|중명)|계약당사자.{0,22}(?:이의|서명|날인)|각각.{0,5}(?:서명|날인)|기명.{0,3}날인)/.test(l.compact);
- const identity=l=>/(?:주민.{0,3}번호|주민등록|성명|전화번호|임대인성명|임차인성명|사무소.{0,3}(?:소재지|명칭)|등록번호|대표자명|공인중개사사무소|\d{6}[-–]\d{7}|01[016789][-–]\d{3,4}[-–]\d{4})/.test(l.compact);
- const explicit=lower.filter(l=>identity(l)&&!declaration(l));
- // Strong declaration plus independent lower identity evidence. If unavailable, require a tight cluster of identity rows.
- let anchor=lower.find(l=>declaration(l)&&explicit.some(e=>e.top>=l.top&&e.top-l.top<=H*.30));
- let start=null,kind='';
- if(anchor){start=anchor.top-Math.max(8,(anchor.bottom-anchor.top)*.6);kind='서명 문구 기준';}
- else{
-  const cluster=explicit.filter(l=>l.top>=H*.55);
-  for(let i=0;i<cluster.length;i++){
-   const group=cluster.filter(l=>l.top>=cluster[i].top&&l.top-cluster[i].top<=H*.28);
-   const distinct=[];for(const l of group)if(!distinct.some(e=>Math.abs(e.top-l.top)<Math.max(5,(l.bottom-l.top)*.5)))distinct.push(l);
-   if(distinct.length>=3){
-    anchor=cluster[i];start=anchor.top-Math.max(H*.035,(anchor.bottom-anchor.top)*2.2);kind='인적사항 밀집 구간 기준';break;
-   }
-  }
+ if(!lines.length)return [];
+ const heights=lines.map(l=>l.bottom-l.top).sort((a,b)=>a-b),lh=heights[Math.floor(heights.length/2)];
+ const gap=Math.max(4,Math.min(H*.05,lh*3.1));
+ // Coalesce fragments on the same visual row before classifying the evidence.
+ const rows=[];
+ for(const l of lines.sort((a,b)=>a.top-b.top)){
+  const row=rows[rows.length-1];
+  if(row&&Math.abs((l.top+l.bottom)/2-(row.top+row.bottom)/2)<=lh*.55){
+   row.parts.push(l.compact);row.top=Math.min(row.top,l.top);row.bottom=Math.max(row.bottom,l.bottom);
+  }else rows.push({top:l.top,bottom:l.bottom,parts:[l.compact]});
  }
- if(start===null)return null;
- const y=Math.max(Math.floor(H*.44),Math.floor(start));
- if(y>=H-4)return null;
- return {x:0,y,w:W,h:H-y,label:'자동 제안 · 하단 인적사항 영역 전체 ('+kind+')'};
+ for(const row of rows){
+  const t=row.parts.join('');
+  row.declaration=/(?:본.{0,5}계약.{0,9}(?:증명|좀명|중명)|계약당사자.{0,22}(?:이의|서명|날인)|각각.{0,5}(?:서명|날인)|기명.{0,3}날인)/.test(t);
+  row.barrier=!row.declaration&&(/^(?:제\s*\d+조|\d{1,2}[.)、]|[가-하][.)])/.test(t)||/(?:특약사항|계약내용|부동산의표시|보증금|계약금|중도금|잔금|차임|월세|관리비|존속기간|임대차기간|건물구조|임대할부분|용도및면적|전입신고|원상복구|손해배상|수리책임|계약해지)/.test(t));
+  const tags=[];
+  if(/주민.{0,3}번호|주민등록|\d{6}[-–]\d{7}/.test(t))tags.push('id');
+  if(/성명|대표자명/.test(t))tags.push('name');
+  if(/전화(?:번호)?|연락처|01[016789][-–]\d{3,4}[-–]\d{4}/.test(t))tags.push('phone');
+  if(/주소/.test(t))tags.push('address');
+  if(/사무소.{0,3}(?:소재지|명칭)|등록번호|공인중개사사무소|개업공인중개사/.test(t))tags.push('broker');
+  if(/서명|날인|인감/.test(t))tags.push('signature');
+  // Role words alone in ordinary contractual prose are not identity evidence.
+  if(/^(?:임대인|임차인|공동명의인|공동소유자|대리인)(?:$|[:：]|성명|주소|주민|전화)/.test(t))tags.push('role');
+  row.tags=row.barrier||row.declaration?[]:tags;
+ }
+ const groups=[];let current=null;
+ for(let i=0;i<rows.length;i++){
+  const row=rows[i];
+  if(row.barrier){current=null;continue;}
+  if(!row.tags.length&&!row.declaration)continue;
+  if(!current||row.top-current.last.bottom>gap||i-current.lastIndex>3){
+   current={first:row,last:row,firstIndex:i,lastIndex:i,rows:[]};groups.push(current);
+  }
+  current.rows.push(row);current.last=row;current.lastIndex=i;
+ }
+ const out=[];
+ for(const g of groups){
+  const identity=g.rows.filter(r=>r.tags.length);
+  const tags=new Set(identity.flatMap(r=>r.tags));
+  const core=['id','name','role','broker'].some(t=>tags.has(t));
+  // At least two separate evidence rows. Multiple words in one noisy row are insufficient.
+  if(identity.length<2||tags.size<2||!core)continue;
+  const previous=rows[g.firstIndex-1],next=rows[g.lastIndex+1];
+  const pad=Math.max(5,Math.min(H*.025,lh*.9));
+  let top=Math.max(0,g.first.top-pad),bottom=Math.min(H,g.last.bottom+pad);
+  // Never extend through a detected nearby content row. The band is bounded on both ends,
+  // not anchored to a fixed page position, and can have multiple instances.
+  if(previous)top=Math.max(top,Math.min(g.first.top,previous.bottom));
+  if(next)bottom=Math.min(bottom,Math.max(g.last.bottom,next.top));
+  const y=Math.floor(top),end=Math.ceil(bottom);
+  if(end>y)out.push({x:0,y,w:W,h:end-y,label:'자동 제안 · 인적사항 밀집 영역'});
+ }
+ return out;
 }
 function suggestions(data,W,H){
  const out=[];
@@ -166,11 +197,13 @@ el('scan').onclick=async()=>{
   if(id!==gen)return;worker=local;await local.setParameters({tessedit_pageseg_mode:'6'});
   const result=await local.recognize(image,{}, {blocks:true});if(id!==gen)return;
   if(!Array.isArray(result.data.blocks))throw Error('위치 정보를 얻지 못했습니다. 직접 가려 주세요.');
-  const block=partyRegion(result.data,image.width,image.height);
-  let proposals=suggestions(result.data,image.width,image.height);
-  if(block)proposals=[block,...proposals.filter(m=>m.y<block.y)];
+  const regions=partyRegions(result.data,image.width,image.height);
+  const values=suggestions(result.data,image.width,image.height);
+  const covered=m=>regions.some(r=>r.x<=m.x&&r.y<=m.y&&r.x+r.w>=m.x+m.w&&r.y+r.h>=m.y+m.h);
+  const individual=values.filter(m=>!covered(m));
+  const proposals=[...regions,...individual];
   masks=masks.filter(m=>m.label.startsWith('직접 지정')).concat(proposals);changed();
-  maskSay(block?'하단 인적사항 영역 1개 + 개별 개인정보 후보 '+(proposals.length-1)+'개 제안 · 계약 조건이나 작성일이 함께 가려지지 않았는지 확인하고 누락된 개인정보를 직접 가려 주세요.':'하단 인적사항 영역을 자동으로 찾지 못했어요. 개별 후보 '+proposals.length+'개를 가렸습니다. 인적사항 표 전체를 직접 드래그해 가리고 주소·서명·QR코드·특약도 확인하세요.');
+  maskSay(regions.length?'인적사항 밀집 영역 '+regions.length+'개 + 개별 개인정보 후보 '+individual.length+'개 제안 · 각 영역 경계와 계약 조건, 주소·서명·QR코드 등 누락을 직접 확인해 주세요.':'인적사항 밀집 영역을 자동으로 찾지 못했어요. 개별 후보 '+individual.length+'개를 가렸습니다. 문서 전체에서 인적사항·주소·서명·QR코드·특약을 직접 확인하세요.');
  }catch(e){if(id===gen)maskSay('자동 탐지 실패: '+e.message+' 직접 가림은 가능해요.');}
  finally{if(local)try{await local.terminate();}catch{}if(id===gen){worker=null;busy=false;sync();}}
 };
