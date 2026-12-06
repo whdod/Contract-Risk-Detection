@@ -45,7 +45,7 @@ module.exports=async(req,res)=>{
   const rows=await Promise.all(NAMES.map(async name=>{
    const subset=targets.filter(t=>t.law_name===name);let result;
    try{if(!subset.length)throw Error('WATCH_EMPTY');result=await checkLaw({name,targets:subset,client:createLawClient({oc:process.env.LAW_API_OC}),today});}
-   catch(e){result={law_name:name,status:'error',future_versions:[],article_results:[],error_code:safeErrors.has(e.message)?e.message:'CHECK_FAILED',article_results:[{status:'error',stage:['version_list','article_document'].includes(e.lawStage)?e.lawStage:null,jo:/^\d{6}$/.test(e.jo??'')?e.jo:null,node:['조문','항','호','목'].includes(e.parseNode)?e.parseNode:null}]};}
+   catch(e){result={law_name:name,status:'error',future_versions:[],article_results:[],error_code:safeErrors.has(e.message)?e.message:'CHECK_FAILED',article_results:[{status:'error',stage:['version_list','article_document'].includes(e.lawStage)?e.lawStage:null,jo:/^\d{6}$/.test(e.jo??'')?e.jo:null,node:['조문','항','호','목'].includes(e.parseNode)?e.parseNode:null,...(e.nodeShape?{shape:e.nodeShape}:{})}]};}
    return makeRunRow(randomUUID(),checkedAt,result);
   }));
   await db('law_freshness_runs',null,rows);
