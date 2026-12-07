@@ -1,0 +1,10 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {comparisonDiagnostics}=require('../lib/precedent-retrieval');
+const queues=[[{"id":"1"},{"id":"2"},{"id":"3"}],[{"id":"1"},{"id":"4"}]],ranked=[[{"row":{"id":"3"}},{"row":{"id":"1"}},{"row":{"id":"2"}}],[{"row":{"id":"1"}},{"row":{"id":"4"}}]];
+const result=comparisonDiagnostics(queues,ranked,x=>x.id,()=>true,2);
+assert.deepEqual(result.balancedSelected,['1','2']);
+assert.deepEqual(result.metadataRankedSelected,['3','1']);
+assert.equal(result.balancedOrder.length,4);
+assert.equal(result.metadataRankedOrder.length,4);
+assert.equal(comparisonDiagnostics([[]],[[]],x=>x.id,()=>true,2).balancedOrder.length,0);
