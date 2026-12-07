@@ -1,0 +1,22 @@
+{
+  "crons": [
+    {
+      "path": "/api/law-freshness",
+      "schedule": "0 0 * * *"
+    }
+  ],
+  "functions": {
+    "api/law-freshness.js": {
+      "maxDuration": 60
+    },
+    "api/hybrid-test.js": {
+      "maxDuration": 60
+    },
+    "api/precedent-test.js": {
+      "maxDuration": 60
+    },
+    "api/analysis-test.js": {
+      "maxDuration": 60
+    }
+  }
+}

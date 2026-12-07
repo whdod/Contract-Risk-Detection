@@ -1,22 +1,25 @@
 {
-  "crons": [
+  "headers": [
     {
-      "path": "/api/law-freshness",
-      "schedule": "0 0 * * *"
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(self), microphone=(), geolocation=()"
+        }
+      ]
     }
-  ],
-  "functions": {
-    "api/law-freshness.js": {
-      "maxDuration": 60
-    },
-    "api/hybrid-test.js": {
-      "maxDuration": 60
-    },
-    "api/precedent-test.js": {
-      "maxDuration": 60
-    },
-    "api/analysis-test.js": {
-      "maxDuration": 60
-    }
-  }
+  ]
 }
