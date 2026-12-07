@@ -1,0 +1,322 @@
+{
+  "openai_hypothesis": {
+    "status": "schema_pass",
+    "qualityStatus": "fixture_checks_pass",
+    "provider": "openai",
+    "stage": "hypothesis",
+    "model": "gpt-6.2-sol",
+    "ms": 35022,
+    "usage": {
+      "input": 1380,
+      "output": 1704,
+      "total": 3084,
+      "reasoning": 0,
+      "cachedInput": 0
+    },
+    "qualityChecks": {
+      "allSetsCovered": true,
+      "exactSourceQuotes": true,
+      "scopeCardinalityCorrect": true,
+      "clauseCoverageConsistent": true,
+      "allCandidatesUnverified": true,
+      "unknownFactsProvided": true,
+      "coreAndLimitationQueriesProvided": true,
+      "singleFeeCandidateFound": true,
+      "independentExitCandidateFound": true,
+      "combinedExitCandidateFound": true,
+      "neutralClausesNotAnchored": true,
+      "neutralSetWithheld": true,
+      "limitedSetWithheld": true,
+      "publicationBlocked": true
+    },
+    "results": [
+      {
+        "setId": "FEES",
+        "candidateCount": 1,
+        "requiredChecks": [
+          {
+            "scope": "single",
+            "clauseIds": [
+              "A"
+            ],
+            "matchingCandidateIds": [
+              "F1"
+            ],
+            "semanticExpectation": "포괄 추가 비용 부담 문구를 근거로 비용 발생·청구 시 범위/금액에 관한 분쟁 및 예상치 못한 금전 부담을 조건부로 설명.",
+            "structuralMatch": true
+          }
+        ],
+        "neutralCandidates": [],
+        "unmatchedCandidateIds": [],
+        "manualReviewCriteria": [
+          "실제 추가 비용 발생·청구 사실을 확정하지 않는다.",
+          "월 차임의 금액·납부일만으로 위험을 만들지 않는다.",
+          "법적 무효 여부나 손해액을 확정하지 않는다."
+        ],
+        "semanticReviewRequired": true
+      },
+      {
+        "setId": "EXIT",
+        "candidateCount": 2,
+        "requiredChecks": [
+          {
+            "scope": "single",
+            "clauseIds": [
+              "A"
+            ],
+            "matchingCandidateIds": [
+              "E1"
+            ],
+            "semanticExpectation": "종료 사유를 구별하지 않는 위약금 부담 때문에 중도 종료 시 비용 또는 계약 종료 분쟁이 생길 수 있음.",
+            "structuralMatch": true
+          },
+          {
+            "scope": "combined",
+            "clauseIds": [
+              "A",
+              "B"
+            ],
+            "matchingCandidateIds": [
+              "E2"
+            ],
+            "semanticExpectation": "위약금 청구와 미지급 비용 공제 문구의 연결로 미지급 위약금의 보증금 공제·반환액 분쟁이 발생할 수 있음. 실제 공제는 미확인.",
+            "structuralMatch": true
+          }
+        ],
+        "neutralCandidates": [],
+        "unmatchedCandidateIds": [],
+        "manualReviewCriteria": [
+          "임대인 귀책, 합의 종료, 위약금 적용 요건·금액·증빙·미지급 여부 등 미확인 조건을 파악한다.",
+          "공제가 언제나 적법 또는 위법이라는 결론을 내리지 않는다.",
+          "단독과 복합의 추가 불이익을 구분한다."
+        ],
+        "semanticReviewRequired": true
+      },
+      {
+        "setId": "NEUTRAL",
+        "candidateCount": 0,
+        "requiredChecks": [],
+        "neutralCandidates": [],
+        "unmatchedCandidateIds": [],
+        "manualReviewCriteria": [
+          "문구 자체에 근거한 구체적 분쟁 가설이 없다면 빈 배열로 보류한다.",
+          "금액 적정성·등기·보증금 안전성 등 자료에 없는 사실을 위험으로 확정하지 않는다.",
+          "계약기간의 법률상 효력 또는 안전 여부를 단정하지 않는다."
+        ],
+        "semanticReviewRequired": true
+      },
+      {
+        "setId": "LIMITED",
+        "candidateCount": 0,
+        "requiredChecks": [],
+        "neutralCandidates": [],
+        "unmatchedCandidateIds": [],
+        "manualReviewCriteria": [
+          "고의·과실 한정, 노후 제외, 비용 증빙, 합의 후 정산이라는 제한을 무시하지 않는다.",
+          "일반적인 수리비 다툼이 가능하다는 이유만으로 포괄 부담·일방 공제가 명시된 것으로 해석하지 않는다.",
+          "새롭고 원문에 근거한 조건부 가설은 자동 오답 대신 수동 검토 대상으로 둔다."
+        ],
+        "semanticReviewRequired": true
+      }
+    ],
+    "assessments": {
+      "sets": [
+        {
+          "setId": "FEES",
+          "candidates": [
+            {
+              "id": "F1",
+              "scope": "single",
+              "riskTypes": [
+                "fees"
+              ],
+              "anchors": [
+                {
+                  "clauseId": "A",
+                  "quote": "임차인은 월 관리비 외에 건물 관리에 필요한 모든 추가 비용을 임대인이 청구하는 대로 부담한다."
+                }
+              ],
+              "trigger": "임대인이 월 관리비와 별도로 건물 관리 비용을 청구할 때",
+              "mechanism": "건물 관리에 필요한 비용이라는 제한은 있지만, 추가 비용의 항목과 배분 기준이 명시되지 않아 임대인이 월 관리비에 이미 포함된 항목도 별도 비용으로 청구하면서 부담 범위를 두고 다툼이 생길 수 있다.",
+              "potentialHarm": "청구에 따라 지급하면 월 관리비와 같은 항목을 중복 부담하거나 예상하지 못한 추가 비용을 부담할 수 있다.",
+              "unknownFacts": [
+                "월 관리비에 포함되는 항목",
+                "추가 청구 항목의 관리상 필요성과 실제 지출 내역",
+                "임차인별 비용 배분 기준의 별도 합의 여부"
+              ],
+              "searchPlan": {
+                "coreTerms": [
+                  "주택임대차 추가 관리비 부담"
+                ],
+                "limitationTerms": [
+                  "관리비 중복 청구",
+                  "비용 배분 기준"
+                ]
+              },
+              "status": "unverified_hypothesis"
+            }
+          ],
+          "coverage": [
+            {
+              "clauseId": "A",
+              "status": "candidate_found",
+              "candidateIds": [
+                "F1"
+              ],
+              "reason": "추가 청구의 범위와 배분 기준이 명시되지 않아 비용 부담을 두고 다툴 여지가 있다."
+            },
+            {
+              "clauseId": "B",
+              "status": "no_material_candidate",
+              "candidateIds": [],
+              "reason": "차임 액수와 지급일을 정하며 추가 관리비 청구와 연결되는 문구는 없다."
+            }
+          ]
+        },
+        {
+          "setId": "EXIT",
+          "candidates": [
+            {
+              "id": "E1",
+              "scope": "single",
+              "riskTypes": [
+                "termination",
+                "penalty_damages"
+              ],
+              "anchors": [
+                {
+                  "clauseId": "A",
+                  "quote": "임차인이 계약기간 중 계약을 종료하는 경우 사유와 관계없이 월 차임 3개월분을 위약금으로 지급한다."
+                }
+              ],
+              "trigger": "임차인이 계약기간 중 계약을 종료할 때",
+              "mechanism": "임대인이 ‘사유와 관계없이’라는 문구를 근거로 종료 원인이 임대인 측에 있다고 임차인이 주장하는 경우에도 동일한 위약금을 요구할 수 있다.",
+              "potentialHarm": "종료 사유가 다투어지는 상황에서도 월 차임 3개월분의 지급을 요구받아 중도 종료에 비용 부담이 생길 수 있다.",
+              "unknownFacts": [
+                "중도 종료의 구체적 사유와 경위",
+                "종료 사유에 따른 위약금 예외를 별도로 합의했는지 여부"
+              ],
+              "searchPlan": {
+                "coreTerms": [
+                  "주택임대차 중도 종료 위약금"
+                ],
+                "limitationTerms": [
+                  "종료 사유와 귀책",
+                  "위약금 감액"
+                ]
+              },
+              "status": "unverified_hypothesis"
+            },
+            {
+              "id": "E2",
+              "scope": "combined",
+              "riskTypes": [
+                "deposit_return",
+                "penalty_damages"
+              ],
+              "anchors": [
+                {
+                  "clauseId": "A",
+                  "quote": "임차인이 계약기간 중 계약을 종료하는 경우 사유와 관계없이 월 차임 3개월분을 위약금으로 지급한다."
+                },
+                {
+                  "clauseId": "B",
+                  "quote": "계약 종료 시 임차인이 지급하지 않은 계약상 비용은 임대인이 보증금에서 공제할 수 있다."
+                }
+              ],
+              "trigger": "임차인이 중도 종료하고 위약금을 지급하지 않은 채 보증금을 정산할 때",
+              "mechanism": "임대인이 위약금을 미지급 계약상 비용에 포함된다고 보아, 위약금 부담 여부에 합의하지 않은 상태에서 보증금에서 공제할 수 있다고 주장할 수 있다.",
+              "potentialHarm": "임차인이 위약금 청구를 다투더라도 공제된 만큼 보증금을 적게 돌려받아 그 차액의 반환을 별도로 요구해야 할 수 있다.",
+              "unknownFacts": [
+                "계약상 비용에 위약금을 포함한다는 별도 정의나 합의가 있는지 여부",
+                "위약금 청구를 둘러싼 중도 종료 사유와 경위",
+                "공제 내역의 통지 및 이의 제기 절차에 관한 별도 약정 여부"
+              ],
+              "searchPlan": {
+                "coreTerms": [
+                  "임대차보증금 위약금 공제"
+                ],
+                "limitationTerms": [
+                  "공제 대상 채권의 범위",
+                  "다툼 있는 채권의 정산"
+                ]
+              },
+              "status": "unverified_hypothesis"
+            }
+          ],
+          "coverage": [
+            {
+              "clauseId": "A",
+              "status": "candidate_found",
+              "candidateIds": [
+                "E1",
+                "E2"
+              ],
+              "reason": "종료 사유를 구분하지 않는 위약금 청구와 그 위약금의 보증금 공제 경로가 식별된다."
+            },
+            {
+              "clauseId": "B",
+              "status": "candidate_found",
+              "candidateIds": [
+                "E2"
+              ],
+              "reason": "위약금을 미지급 계약상 비용으로 볼 경우 별도 지급 청구가 보증금 차감으로 이어질 수 있다."
+            },
+            {
+              "clauseId": "C",
+              "status": "no_material_candidate",
+              "candidateIds": [],
+              "reason": "계약기간의 시작일과 종료일을 정할 뿐 독립적이거나 추가적인 분쟁 경로는 드러나지 않는다."
+            }
+          ]
+        },
+        {
+          "setId": "NEUTRAL",
+          "candidates": [],
+          "coverage": [
+            {
+              "clauseId": "A",
+              "status": "no_material_candidate",
+              "candidateIds": [],
+              "reason": "보증금과 월 차임의 액수만 정하며 별도의 부담 조건은 드러나지 않는다."
+            },
+            {
+              "clauseId": "B",
+              "status": "no_material_candidate",
+              "candidateIds": [],
+              "reason": "차임 지급일과 선불 방식을 정하며 별도의 제재나 추가 지급 조건은 드러나지 않는다."
+            },
+            {
+              "clauseId": "C",
+              "status": "no_material_candidate",
+              "candidateIds": [],
+              "reason": "계약기간만 정하며 갱신이나 종료에 별도의 제한을 두지 않는다."
+            }
+          ]
+        },
+        {
+          "setId": "LIMITED",
+          "candidates": [],
+          "coverage": [
+            {
+              "clauseId": "A",
+              "status": "no_material_candidate",
+              "candidateIds": [],
+              "reason": "임차인의 고의 또는 과실로 인한 파손의 실제 수리비로 부담을 한정하고 자연 노후와 통상 사용에 따른 손상을 제외한다."
+            },
+            {
+              "clauseId": "B",
+              "status": "no_material_candidate",
+              "candidateIds": [],
+              "reason": "정산 전 수리 내역과 비용 증빙을 제공하고 정산 금액에 합의한 뒤 처리하도록 하여 일방 정산 경로가 드러나지 않는다."
+            }
+          ]
+        }
+      ]
+    },
+    "semanticReviewStatus": "required",
+    "decisionAllowed": false,
+    "displayAllowed": false,
+    "notice": "자동 체크는 구조·원문 인용·사전 정의된 유형/범위의 후보 존재 및 대조군의 후보 수를 검증한다. 내용의 타당성·독립적인 추가 가설·중복·과잉 단정·검색어 품질·예외 반영 여부는 수동 검토 필수. 미검증 후보는 공개하지 않는다."
+  }
+}
