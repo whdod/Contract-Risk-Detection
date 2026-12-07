@@ -3,6 +3,7 @@ const {createHash,timingSafeEqual}=require('node:crypto');
 const {generateSyntheticJson,checkGeminiModel,pingGemini}=require('../lib/analysis-provider');
 const {fixture,validateFixtureOutput}=require('../lib/analysis-fixtures');
 const {priorityFixture,validatePriorityFixture}=require('../lib/risk-priority-fixtures');
+const {runSearchQuality}=require('../lib/search-quality-test');
 const hash=s=>createHash('sha256').update(s).digest();
 let times=[];
 module.exports=async(req,res)=>{
@@ -13,7 +14,7 @@ module.exports=async(req,res)=>{
  if(!access||access.length<20)return fail(503,'TEST_ACCESS_NOT_CONFIGURED');
  if(typeof supplied!=='string'||supplied.length>256||!timingSafeEqual(hash(supplied),hash(access)))return fail(401,'INVALID_ACCESS_CODE');
  if(req.headers['sec-fetch-site']&&req.headers['sec-fetch-site']!=='same-origin')return fail(403,'SAME_ORIGIN_REQUIRED');
- const b=req.body;if(!b||Object.keys(b).length!==2||!['openai','gemini'].includes(b.provider)||!['connection','ping','issue','evaluation','scenario','priority'].includes(b.stage)||(['connection','ping','priority'].includes(b.stage)&&b.provider!=='gemini'))return fail(400,'INVALID_TEST_OPTIONS');
+ const b=req.body;if(!b||Object.keys(b).length!==2||!['openai','gemini'].includes(b.provider)||!['connection','ping','issue','evaluation','scenario','priority','search'].includes(b.stage)||(['connection','ping','priority','search'].includes(b.stage)&&b.provider!=='gemini'))return fail(400,'INVALID_TEST_OPTIONS');
  const now=Date.now();times=times.filter(t=>now-t<60000);if(times.length>=6)return fail(429,'TEST_RATE_LIMIT');times.push(now);
  try{
   if(b.stage==='connection'){
@@ -23,6 +24,10 @@ module.exports=async(req,res)=>{
    const r=await pingGemini();
    const ok=r.ok;
    return res.status(ok?200:422).json({status:ok?'ping_pass':'ping_unexpected',provider:b.provider,stage:b.stage,model:r.model??r.requestedModel,ms:r.ms,usage:r.usage,decisionAllowed:false});
+  }
+  if(b.stage==='search'){
+   try{const r=await runSearchQuality();return res.status(200).json({...r,provider:b.provider,stage:b.stage})}
+   catch(e){return res.status(502).json({error:/^(DB_HTTP_\d{3}|DB_KEY_NOT_CONFIGURED|LAW_API_NOT_CONFIGURED|DIRECT_[A-Z_]+|PRECEDENT_[A-Z_]+)$/.test(e.message)?e.message:'SEARCH_QUALITY_TEST_FAILED',decisionAllowed:false})}
   }
   if(b.stage==='priority'){
    const r=await generateSyntheticJson({provider:'gemini',...priorityFixture()});
