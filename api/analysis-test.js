@@ -7,6 +7,7 @@ const {disputeFixture,validateDisputeFixture}=require('../lib/dispute-fixtures')
 const {generalizationFixture,validateGeneralization}=require('../lib/generalization-fixtures');
 const {hypothesisFixture,validateHypothesis}=require('../lib/hypothesis-fixtures');
 const {runHypothesisSearch}=require('../lib/hypothesis-search-test');
+const {runPipelineReplay}=require('../lib/analysis-replay');
 const {runSearchQuality}=require('../lib/search-quality-test');
 const {runExpandedSearch,runEvidenceScreen,runAdaptiveEvidenceScreen}=require('../lib/expanded-search-test');
 const hash=s=>createHash('sha256').update(s).digest();
@@ -19,7 +20,7 @@ module.exports=async(req,res)=>{
  if(!access||access.length<20)return fail(503,'TEST_ACCESS_NOT_CONFIGURED');
  if(typeof supplied!=='string'||supplied.length>256||!timingSafeEqual(hash(supplied),hash(access)))return fail(401,'INVALID_ACCESS_CODE');
  if(req.headers['sec-fetch-site']&&req.headers['sec-fetch-site']!=='same-origin')return fail(403,'SAME_ORIGIN_REQUIRED');
- const b=req.body;if(!b||Object.keys(b).length!==2||!['openai','gemini'].includes(b.provider)||!['connection','ping','issue','evaluation','scenario','priority','search','search_expanded','evidence_screen','evidence_adaptive','dispute','dispute_flash','generalization','hypothesis','hypothesis_search'].includes(b.stage)||(['connection','ping','priority','search','search_expanded','evidence_screen','evidence_adaptive','dispute_flash'].includes(b.stage)&&b.provider!=='gemini'))return fail(400,'INVALID_TEST_OPTIONS');
+ const b=req.body;if(!b||Object.keys(b).length!==2||!['openai','gemini'].includes(b.provider)||!['connection','ping','issue','evaluation','scenario','priority','search','search_expanded','evidence_screen','evidence_adaptive','dispute','dispute_flash','generalization','hypothesis','hypothesis_search','pipeline_replay'].includes(b.stage)||(['connection','ping','priority','search','search_expanded','evidence_screen','evidence_adaptive','dispute_flash'].includes(b.stage)&&b.provider!=='gemini'))return fail(400,'INVALID_TEST_OPTIONS');
  if(['generalization','hypothesis'].includes(b.stage)&&(b.provider!=='openai'||process.env.OPENAI_ANALYSIS_MODEL!=='gpt-6.2-sol'))return fail(400,'SELECTED_TEST_REQUIRES_SOL');
  const now=Date.now();times=times.filter(t=>now-t<60000);if(times.length>=6)return fail(429,'TEST_RATE_LIMIT');times.push(now);
  try{
@@ -43,6 +44,9 @@ module.exports=async(req,res)=>{
   if(b.stage==='search'){
    try{const r=await runSearchQuality();return res.status(200).json({...r,provider:b.provider,stage:b.stage})}
    catch(e){return res.status(502).json({error:/^(DB_HTTP_\d{3}|DB_KEY_NOT_CONFIGURED|LAW_API_NOT_CONFIGURED|DIRECT_[A-Z_]+|PRECEDENT_[A-Z_]+)$/.test(e.message)?e.message:'SEARCH_QUALITY_TEST_FAILED',decisionAllowed:false})}
+  }
+  if(b.stage==='pipeline_replay'){
+   try{return res.status(200).json({...runPipelineReplay(),provider:'none',stage:b.stage})}catch{return fail(502,'PIPELINE_REPLAY_FAILED')}
   }
   if(b.stage==='hypothesis_search'){
    try{const r=await runHypothesisSearch();return res.status(200).json({...r,provider:'none',stage:b.stage})}catch{return fail(502,'HYPOTHESIS_SEARCH_FAILED')}

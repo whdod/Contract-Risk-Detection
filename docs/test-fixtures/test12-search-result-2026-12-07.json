@@ -1,0 +1,1790 @@
+{
+  "openai_hypothesis_search": {
+    "status": "hypothesis_search_completed",
+    "ms": 2494,
+    "source": "test11-sol-result-2026-12-07.json",
+    "checks": {
+      "allGeneratedHypothesesLinked": true,
+      "coreAndLimitationAttempted": true,
+      "allListRequestsCompleted": true,
+      "budgetRespected": true,
+      "allSelectedDetailsRetrieved": true,
+      "directLookupCompleted": true,
+      "allKeywordRequestsCompleted": true,
+      "publicationBlocked": true
+    },
+    "results": [
+      {
+        "hypothesisId": "F1",
+        "riskTypes": [
+          "fees"
+        ],
+        "question": "추가 관리비의 부담 범위와 중복 청구에 관한 분쟁 경로는 무엇인가?",
+        "selectedQueries": [
+          {
+            "queryId": "Q1",
+            "purpose": "core",
+            "terms": [
+              "주택임대차 추가 관리비 부담"
+            ],
+            "status": "returned",
+            "total": 45,
+            "hasMore": true
+          },
+          {
+            "queryId": "Q2",
+            "purpose": "limitation",
+            "terms": [
+              "비용 배분 기준"
+            ],
+            "status": "returned",
+            "total": 770,
+            "hasMore": true
+          }
+        ],
+        "deferredTerms": [
+          {
+            "issueId": "F1",
+            "purpose": "limitation",
+            "term": "관리비 중복 청구",
+            "reason": "12-call budget: one core and one limitation list per hypothesis"
+          }
+        ],
+        "directStatutes": [
+          {
+            "chunkId": 23,
+            "title": "주택임대차보호법",
+            "reference": "제6조의3",
+            "relation": "basis",
+            "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=03&joNo=0006&lsiSeq=276291&urlMode=lsScJoRltInfoR",
+            "citationEligible": false
+          },
+          {
+            "chunkId": 24,
+            "title": "주택임대차보호법",
+            "reference": "제7조",
+            "relation": "basis",
+            "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0007&lsiSeq=276291&urlMode=lsScJoRltInfoR",
+            "citationEligible": false
+          },
+          {
+            "chunkId": 25,
+            "title": "주택임대차보호법",
+            "reference": "제10조",
+            "relation": "basis",
+            "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0010&lsiSeq=276291&urlMode=lsScJoRltInfoR",
+            "citationEligible": false
+          },
+          {
+            "chunkId": 33,
+            "title": "민법",
+            "reference": "제626조",
+            "relation": "basis",
+            "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0626&lsiSeq=284415&urlMode=lsScJoRltInfoR",
+            "citationEligible": false
+          },
+          {
+            "chunkId": 37,
+            "title": "민법",
+            "reference": "제652조",
+            "relation": "basis",
+            "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0652&lsiSeq=284415&urlMode=lsScJoRltInfoR",
+            "citationEligible": false
+          },
+          {
+            "chunkId": 47,
+            "title": "민법",
+            "reference": "제627조",
+            "relation": "basis",
+            "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0627&lsiSeq=284415&urlMode=lsScJoRltInfoR",
+            "citationEligible": false
+          },
+          {
+            "chunkId": 48,
+            "title": "공동주택관리법",
+            "reference": "제30조",
+            "relation": "basis",
+            "url": "https://www.law.go.kr/LSW/lsInfoP.do?chrClsCd=010202&efYd=20260701&lsiSeq=284009&urlMode=lsInfoP",
+            "citationEligible": false
+          },
+          {
+            "chunkId": 49,
+            "title": "공동주택관리법 시행령",
+            "reference": "제31조",
+            "relation": "basis",
+            "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0031&lsiSeq=287261&urlMode=lsScJoRltInfoR",
+            "citationEligible": false
+          },
+          {
+            "chunkId": 50,
+            "title": "공인중개사법",
+            "reference": "제32조",
+            "relation": "basis",
+            "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0032&lsiSeq=283713&urlMode=lsScJoRltInfoR",
+            "citationEligible": false
+          }
+        ],
+        "keywordResults": [
+          {
+            "queryId": "Q1",
+            "issueIds": [
+              "F1"
+            ],
+            "purpose": "core",
+            "originalTerm": "주택임대차 추가 관리비 부담",
+            "status": "returned",
+            "results": [
+              {
+                "chunkId": 24,
+                "title": "주택임대차보호법",
+                "reference": "제7조",
+                "relation": null,
+                "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0007&lsiSeq=276291&urlMode=lsScJoRltInfoR",
+                "citationEligible": false
+              },
+              {
+                "chunkId": 17,
+                "title": "주택임대차보호법",
+                "reference": "제3조",
+                "relation": null,
+                "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0003&lsiSeq=276291&urlMode=lsScJoRltInfoR",
+                "citationEligible": false
+              },
+              {
+                "chunkId": 18,
+                "title": "주택임대차보호법",
+                "reference": "제3조의2",
+                "relation": null,
+                "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=02&joNo=0003&lsiSeq=276291&urlMode=lsScJoRltInfoR",
+                "citationEligible": false
+              },
+              {
+                "chunkId": 19,
+                "title": "주택임대차보호법",
+                "reference": "제3조의7",
+                "relation": null,
+                "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=07&joNo=0003&lsiSeq=276291&urlMode=lsScJoRltInfoR",
+                "citationEligible": false
+              },
+              {
+                "chunkId": 20,
+                "title": "주택임대차보호법",
+                "reference": "제4조",
+                "relation": null,
+                "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0004&lsiSeq=276291&urlMode=lsScJoRltInfoR",
+                "citationEligible": false
+              },
+              {
+                "chunkId": 21,
+                "title": "주택임대차보호법",
+                "reference": "제6조",
+                "relation": null,
+                "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0006&lsiSeq=276291&urlMode=lsScJoRltInfoR",
+                "citationEligible": false
+              },
+              {
+                "chunkId": 22,
+                "title": "주택임대차보호법",
+                "reference": "제6조의2",
+                "relation": null,
+                "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=02&joNo=0006&lsiSeq=276291&urlMode=lsScJoRltInfoR",
+                "citationEligible": false
+              },
+              {
+                "chunkId": 23,
+                "title": "주택임대차보호법",
+                "reference": "제6조의3",
+                "relation": null,
+                "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=03&joNo=0006&lsiSeq=276291&urlMode=lsScJoRltInfoR",
+                "citationEligible": false
+              }
+            ]
+          },
+          {
+            "queryId": "Q2",
+            "issueIds": [
+              "F1"
+            ],
+            "purpose": "limitation",
+            "originalTerm": "비용 배분 기준",
+            "status": "returned",
+            "results": [
+              {
+                "chunkId": 18,
+                "title": "주택임대차보호법",
+                "reference": "제3조의2",
+                "relation": null,
+                "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=02&joNo=0003&lsiSeq=276291&urlMode=lsScJoRltInfoR",
+                "citationEligible": false
+              },
+              {
+                "chunkId": 41,
+                "title": "주택임대차보호법",
+                "reference": "제3조의3",
+                "relation": null,
+                "url": "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1031734045",
+                "citationEligible": false
+              },
+              {
+                "chunkId": 48,
+                "title": "공동주택관리법",
+                "reference": "제30조",
+                "relation": null,
+                "url": "https://www.law.go.kr/LSW/lsInfoP.do?chrClsCd=010202&efYd=20260701&lsiSeq=284009&urlMode=lsInfoP",
+                "citationEligible": false
+              },
+              {
+                "chunkId": 49,
+                "title": "공동주택관리법 시행령",
+                "reference": "제31조",
+                "relation": null,
+                "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0031&lsiSeq=287261&urlMode=lsScJoRltInfoR",
+                "citationEligible": false
+              }
+            ]
+          }
+        ],
+        "caseIds": [
+          "621973",
+          "625939"
+        ],
+        "retrievedCaseCount": 2,
+        "coreListReturned": true,
+        "limitationListReturned": true,
+        "semanticReviewStatus": "pending",
+        "evidenceSufficiency": "not_determined",
+        "decisionAllowed": false
+      },
+      {
+        "hypothesisId": "E1",
+        "riskTypes": [
+          "termination",
+          "penalty_damages"
+        ],
+        "question": "중도 종료 사유에 따른 위약금 부담 및 제한은 무엇인가?",
+        "selectedQueries": [
+          {
+            "queryId": "Q3",
+            "purpose": "core",
+            "terms": [
+              "주택임대차 중도 종료 위약금"
+            ],
+            "status": "returned",
+            "total": 1,
+            "hasMore": false
+          },
+          {
+            "queryId": "Q4",
+            "purpose": "limitation",
+            "terms": [
+              "위약금 감액"
+            ],
+            "status": "returned",
+            "total": 203,
+            "hasMore": true
+          }
+        ],
+        "deferredTerms": [
+          {
+            "issueId": "E1",
+            "purpose": "limitation",
+            "term": "종료 사유와 귀책",
+            "reason": "12-call budget: one core and one limitation list per hypothesis"
+          }
+        ],
+        "directStatutes": [
+          {
+            "chunkId": 21,
+            "title": "주택임대차보호법",
+            "reference": "제6조",
+            "relation": "basis",
+            "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0006&lsiSeq=276291&urlMode=lsScJoRltInfoR",
+            "citationEligible": false
+          },
+          {
+            "chunkId": 22,
+            "title": "주택임대차보호법",
+            "reference": "제6조의2",
+            "relation": "basis",
+            "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=02&joNo=0006&lsiSeq=276291&urlMode=lsScJoRltInfoR",
+            "citationEligible": false
+          },
+          {
+            "chunkId": 23,
+            "title": "주택임대차보호법",
+            "reference": "제6조의3",
+            "relation": "basis",
+            "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=03&joNo=0006&lsiSeq=276291&urlMode=lsScJoRltInfoR",
+            "citationEligible": false
+          },
+          {
+            "chunkId": 25,
+            "title": "주택임대차보호법",
+            "reference": "제10조",
+            "relation": "basis",
+            "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0010&lsiSeq=276291&urlMode=lsScJoRltInfoR",
+            "citationEligible": false
+          },
+          {
+            "chunkId": 26,
+            "title": "민법",
+            "reference": "제536조",
+            "relation": "basis",
+            "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0536&lsiSeq=284415&urlMode=lsScJoRltInfoR",
+            "citationEligible": false
+          },
+          {
+            "chunkId": 31,
+            "title": "민법",
+            "reference": "제565조",
+            "relation": "basis",
+            "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0565&lsiSeq=284415&urlMode=lsScJoRltInfoR",
+            "citationEligible": false
+          },
+          {
+            "chunkId": 32,
+            "title": "민법",
+            "reference": "제567조",
+            "relation": "basis",
+            "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0567&lsiSeq=284415&urlMode=lsScJoRltInfoR",
+            "citationEligible": false
+          },
+          {
+            "chunkId": 36,
+            "title": "민법",
+            "reference": "제640조",
+            "relation": "basis",
+            "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0640&lsiSeq=284415&urlMode=lsScJoRltInfoR",
+            "citationEligible": false
+          },
+          {
+            "chunkId": 37,
+            "title": "민법",
+            "reference": "제652조",
+            "relation": "basis",
+            "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0652&lsiSeq=284415&urlMode=lsScJoRltInfoR",
+            "citationEligible": false
+          },
+          {
+            "chunkId": 43,
+            "title": "민법",
+            "reference": "제544조",
+            "relation": "basis",
+            "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0544&lsiSeq=284415&urlMode=lsScJoRltInfoR",
+            "citationEligible": false
+          },
+          {
+            "chunkId": 47,
+            "title": "민법",
+            "reference": "제627조",
+            "relation": "basis",
+            "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0627&lsiSeq=284415&urlMode=lsScJoRltInfoR",
+            "citationEligible": false
+          },
+          {
+            "chunkId": 38,
+            "title": "민법",
+            "reference": "제398조",
+            "relation": "basis",
+            "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0398&lsiSeq=284415&urlMode=lsScJoRltInfoR",
+            "citationEligible": false
+          },
+          {
+            "chunkId": 39,
+            "title": "민법",
+            "reference": "제390조",
+            "relation": "basis",
+            "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0390&lsiSeq=284415&urlMode=lsScJoRltInfoR",
+            "citationEligible": false
+          },
+          {
+            "chunkId": 42,
+            "title": "민법",
+            "reference": "제393조",
+            "relation": "basis",
+            "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0393&lsiSeq=284415&urlMode=lsScJoRltInfoR",
+            "citationEligible": false
+          }
+        ],
+        "keywordResults": [
+          {
+            "queryId": "Q3",
+            "issueIds": [
+              "E1"
+            ],
+            "purpose": "core",
+            "originalTerm": "주택임대차 중도 종료 위약금",
+            "status": "returned",
+            "results": [
+              {
+                "chunkId": 17,
+                "title": "주택임대차보호법",
+                "reference": "제3조",
+                "relation": null,
+                "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0003&lsiSeq=276291&urlMode=lsScJoRltInfoR",
+                "citationEligible": false
+              },
+              {
+                "chunkId": 18,
+                "title": "주택임대차보호법",
+                "reference": "제3조의2",
+                "relation": null,
+                "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=02&joNo=0003&lsiSeq=276291&urlMode=lsScJoRltInfoR",
+                "citationEligible": false
+              },
+              {
+                "chunkId": 19,
+                "title": "주택임대차보호법",
+                "reference": "제3조의7",
+                "relation": null,
+                "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=07&joNo=0003&lsiSeq=276291&urlMode=lsScJoRltInfoR",
+                "citationEligible": false
+              },
+              {
+                "chunkId": 20,
+                "title": "주택임대차보호법",
+                "reference": "제4조",
+                "relation": null,
+                "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0004&lsiSeq=276291&urlMode=lsScJoRltInfoR",
+                "citationEligible": false
+              },
+              {
+                "chunkId": 21,
+                "title": "주택임대차보호법",
+                "reference": "제6조",
+                "relation": null,
+                "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0006&lsiSeq=276291&urlMode=lsScJoRltInfoR",
+                "citationEligible": false
+              },
+              {
+                "chunkId": 22,
+                "title": "주택임대차보호법",
+                "reference": "제6조의2",
+                "relation": null,
+                "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=02&joNo=0006&lsiSeq=276291&urlMode=lsScJoRltInfoR",
+                "citationEligible": false
+              },
+              {
+                "chunkId": 23,
+                "title": "주택임대차보호법",
+                "reference": "제6조의3",
+                "relation": null,
+                "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=03&joNo=0006&lsiSeq=276291&urlMode=lsScJoRltInfoR",
+                "citationEligible": false
+              },
+              {
+                "chunkId": 24,
+                "title": "주택임대차보호법",
+                "reference": "제7조",
+                "relation": null,
+                "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0007&lsiSeq=276291&urlMode=lsScJoRltInfoR",
+                "citationEligible": false
+              }
+            ]
+          },
+          {
+            "queryId": "Q4",
+            "issueIds": [
+              "E1"
+            ],
+            "purpose": "limitation",
+            "originalTerm": "위약금 감액",
+            "status": "returned",
+            "results": [
+              {
+                "chunkId": 47,
+                "title": "민법",
+                "reference": "제627조",
+                "relation": null,
+                "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0627&lsiSeq=284415&urlMode=lsScJoRltInfoR",
+                "citationEligible": false
+              },
+              {
+                "chunkId": 38,
+                "title": "민법",
+                "reference": "제398조",
+                "relation": null,
+                "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0398&lsiSeq=284415&urlMode=lsScJoRltInfoR",
+                "citationEligible": false
+              }
+            ]
+          }
+        ],
+        "caseIds": [
+          "170441",
+          "607827"
+        ],
+        "retrievedCaseCount": 2,
+        "coreListReturned": true,
+        "limitationListReturned": true,
+        "semanticReviewStatus": "pending",
+        "evidenceSufficiency": "not_determined",
+        "decisionAllowed": false
+      },
+      {
+        "hypothesisId": "E2",
+        "riskTypes": [
+          "deposit_return",
+          "penalty_damages"
+        ],
+        "question": "미지급 위약금의 보증금 공제와 공제 대상 채권의 한계는 무엇인가?",
+        "selectedQueries": [
+          {
+            "queryId": "Q5",
+            "purpose": "core",
+            "terms": [
+              "임대차보증금 위약금 공제"
+            ],
+            "status": "returned",
+            "total": 24,
+            "hasMore": false
+          },
+          {
+            "queryId": "Q6",
+            "purpose": "limitation",
+            "terms": [
+              "공제 대상 채권의 범위"
+            ],
+            "status": "returned",
+            "total": 978,
+            "hasMore": true
+          }
+        ],
+        "deferredTerms": [
+          {
+            "issueId": "E2",
+            "purpose": "limitation",
+            "term": "다툼 있는 채권의 정산",
+            "reason": "12-call budget: one core and one limitation list per hypothesis"
+          }
+        ],
+        "directStatutes": [
+          {
+            "chunkId": 18,
+            "title": "주택임대차보호법",
+            "reference": "제3조의2",
+            "relation": "basis",
+            "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=02&joNo=0003&lsiSeq=276291&urlMode=lsScJoRltInfoR",
+            "citationEligible": false
+          },
+          {
+            "chunkId": 20,
+            "title": "주택임대차보호법",
+            "reference": "제4조",
+            "relation": "basis",
+            "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0004&lsiSeq=276291&urlMode=lsScJoRltInfoR",
+            "citationEligible": false
+          },
+          {
+            "chunkId": 25,
+            "title": "주택임대차보호법",
+            "reference": "제10조",
+            "relation": "basis",
+            "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0010&lsiSeq=276291&urlMode=lsScJoRltInfoR",
+            "citationEligible": false
+          },
+          {
+            "chunkId": 26,
+            "title": "민법",
+            "reference": "제536조",
+            "relation": "basis",
+            "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0536&lsiSeq=284415&urlMode=lsScJoRltInfoR",
+            "citationEligible": false
+          },
+          {
+            "chunkId": 39,
+            "title": "민법",
+            "reference": "제390조",
+            "relation": "basis",
+            "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0390&lsiSeq=284415&urlMode=lsScJoRltInfoR",
+            "citationEligible": false
+          },
+          {
+            "chunkId": 41,
+            "title": "주택임대차보호법",
+            "reference": "제3조의3",
+            "relation": "basis",
+            "url": "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1031734045",
+            "citationEligible": false
+          },
+          {
+            "chunkId": 42,
+            "title": "민법",
+            "reference": "제393조",
+            "relation": "basis",
+            "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0393&lsiSeq=284415&urlMode=lsScJoRltInfoR",
+            "citationEligible": false
+          },
+          {
+            "chunkId": 23,
+            "title": "주택임대차보호법",
+            "reference": "제6조의3",
+            "relation": "basis",
+            "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=03&joNo=0006&lsiSeq=276291&urlMode=lsScJoRltInfoR",
+            "citationEligible": false
+          },
+          {
+            "chunkId": 31,
+            "title": "민법",
+            "reference": "제565조",
+            "relation": "basis",
+            "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0565&lsiSeq=284415&urlMode=lsScJoRltInfoR",
+            "citationEligible": false
+          },
+          {
+            "chunkId": 32,
+            "title": "민법",
+            "reference": "제567조",
+            "relation": "basis",
+            "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0567&lsiSeq=284415&urlMode=lsScJoRltInfoR",
+            "citationEligible": false
+          },
+          {
+            "chunkId": 38,
+            "title": "민법",
+            "reference": "제398조",
+            "relation": "basis",
+            "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0398&lsiSeq=284415&urlMode=lsScJoRltInfoR",
+            "citationEligible": false
+          }
+        ],
+        "keywordResults": [
+          {
+            "queryId": "Q5",
+            "issueIds": [
+              "E2"
+            ],
+            "purpose": "core",
+            "originalTerm": "임대차보증금 위약금 공제",
+            "status": "returned",
+            "results": [
+              {
+                "chunkId": 38,
+                "title": "민법",
+                "reference": "제398조",
+                "relation": null,
+                "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0398&lsiSeq=284415&urlMode=lsScJoRltInfoR",
+                "citationEligible": false
+              },
+              {
+                "chunkId": 44,
+                "title": "공인중개사법",
+                "reference": "제30조",
+                "relation": null,
+                "url": "https://law.go.kr/LSW/lsLinkCommonInfo.do?lsJoLnkSeq=1034421899",
+                "citationEligible": false
+              }
+            ]
+          },
+          {
+            "queryId": "Q6",
+            "issueIds": [
+              "E2"
+            ],
+            "purpose": "limitation",
+            "originalTerm": "공제 대상 채권의 범위",
+            "status": "returned",
+            "results": [
+              {
+                "chunkId": 42,
+                "title": "민법",
+                "reference": "제393조",
+                "relation": null,
+                "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0393&lsiSeq=284415&urlMode=lsScJoRltInfoR",
+                "citationEligible": false
+              },
+              {
+                "chunkId": 49,
+                "title": "공동주택관리법 시행령",
+                "reference": "제31조",
+                "relation": null,
+                "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0031&lsiSeq=287261&urlMode=lsScJoRltInfoR",
+                "citationEligible": false
+              },
+              {
+                "chunkId": 50,
+                "title": "공인중개사법",
+                "reference": "제32조",
+                "relation": null,
+                "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0032&lsiSeq=283713&urlMode=lsScJoRltInfoR",
+                "citationEligible": false
+              },
+              {
+                "chunkId": 18,
+                "title": "주택임대차보호법",
+                "reference": "제3조의2",
+                "relation": null,
+                "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=02&joNo=0003&lsiSeq=276291&urlMode=lsScJoRltInfoR",
+                "citationEligible": false
+              },
+              {
+                "chunkId": 23,
+                "title": "주택임대차보호법",
+                "reference": "제6조의3",
+                "relation": null,
+                "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=03&joNo=0006&lsiSeq=276291&urlMode=lsScJoRltInfoR",
+                "citationEligible": false
+              },
+              {
+                "chunkId": 24,
+                "title": "주택임대차보호법",
+                "reference": "제7조",
+                "relation": null,
+                "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0007&lsiSeq=276291&urlMode=lsScJoRltInfoR",
+                "citationEligible": false
+              },
+              {
+                "chunkId": 27,
+                "title": "민법",
+                "reference": "제356조",
+                "relation": null,
+                "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0356&lsiSeq=284415&urlMode=lsScJoRltInfoR",
+                "citationEligible": false
+              },
+              {
+                "chunkId": 44,
+                "title": "공인중개사법",
+                "reference": "제30조",
+                "relation": null,
+                "url": "https://law.go.kr/LSW/lsLinkCommonInfo.do?lsJoLnkSeq=1034421899",
+                "citationEligible": false
+              }
+            ]
+          }
+        ],
+        "caseIds": [
+          "197934",
+          "619427"
+        ],
+        "retrievedCaseCount": 2,
+        "coreListReturned": true,
+        "limitationListReturned": true,
+        "semanticReviewStatus": "pending",
+        "evidenceSufficiency": "not_determined",
+        "decisionAllowed": false
+      }
+    ],
+    "evidenceScreen": {
+      "method": "local_section_concept_screen_v1",
+      "issues": [
+        {
+          "issueId": "F1",
+          "reviewQuestion": "추가 관리비의 부담 범위와 중복 청구에 관한 분쟁 경로는 무엇인가?",
+          "unknownFacts": [
+            "월 관리비에 포함되는 항목",
+            "추가 청구 항목의 관리상 필요성과 실제 지출 내역",
+            "임차인별 비용 배분 기준의 별도 합의 여부"
+          ],
+          "screenedCandidateCount": 0,
+          "partialSignalCount": 2,
+          "noSignalCount": 0,
+          "unavailableCount": 0,
+          "retrievedCount": 2,
+          "pairs": [
+            {
+              "issueId": "F1",
+              "caseId": "621973",
+              "screenStatus": "partial_signal",
+              "requiredGroups": [
+                "lease",
+                "fee",
+                "scope"
+              ],
+              "sections": [
+                {
+                  "section": "issues",
+                  "available": true,
+                  "matchedGroups": [],
+                  "contextFlags": []
+                },
+                {
+                  "section": "summary",
+                  "available": true,
+                  "matchedGroups": [
+                    "scope"
+                  ],
+                  "contextFlags": []
+                }
+              ],
+              "contextFlags": [],
+              "missingGroups": [
+                "lease",
+                "fee"
+              ],
+              "reviewRequired": true,
+              "relevance": "not_evaluated",
+              "applicability": "not_determined",
+              "citationEligible": false
+            },
+            {
+              "issueId": "F1",
+              "caseId": "625939",
+              "screenStatus": "partial_signal",
+              "requiredGroups": [
+                "lease",
+                "fee",
+                "scope"
+              ],
+              "sections": [
+                {
+                  "section": "issues",
+                  "available": true,
+                  "matchedGroups": [],
+                  "contextFlags": []
+                },
+                {
+                  "section": "summary",
+                  "available": true,
+                  "matchedGroups": [
+                    "scope"
+                  ],
+                  "contextFlags": []
+                }
+              ],
+              "contextFlags": [],
+              "missingGroups": [
+                "lease",
+                "fee"
+              ],
+              "reviewRequired": true,
+              "relevance": "not_evaluated",
+              "applicability": "not_determined",
+              "citationEligible": false
+            }
+          ],
+          "semanticReviewStatus": "pending",
+          "evidenceSufficiency": "not_determined",
+          "decisionAllowed": false
+        },
+        {
+          "issueId": "E1",
+          "reviewQuestion": "중도 종료 사유에 따른 위약금 부담 및 제한은 무엇인가?",
+          "unknownFacts": [
+            "중도 종료의 구체적 사유와 경위",
+            "종료 사유에 따른 위약금 예외를 별도로 합의했는지 여부"
+          ],
+          "screenedCandidateCount": 0,
+          "partialSignalCount": 0,
+          "noSignalCount": 1,
+          "unavailableCount": 1,
+          "retrievedCount": 2,
+          "pairs": [
+            {
+              "issueId": "E1",
+              "caseId": "170441",
+              "screenStatus": "unavailable",
+              "requiredGroups": [
+                "lease",
+                "exit",
+                "penalty"
+              ],
+              "sections": [
+                {
+                  "section": "issues",
+                  "available": false,
+                  "matchedGroups": [],
+                  "contextFlags": []
+                },
+                {
+                  "section": "summary",
+                  "available": false,
+                  "matchedGroups": [],
+                  "contextFlags": []
+                }
+              ],
+              "contextFlags": [],
+              "missingGroups": [
+                "lease",
+                "exit",
+                "penalty"
+              ],
+              "reviewRequired": true,
+              "relevance": "not_evaluated",
+              "applicability": "not_determined",
+              "citationEligible": false
+            },
+            {
+              "issueId": "E1",
+              "caseId": "607827",
+              "screenStatus": "no_signal",
+              "requiredGroups": [
+                "lease",
+                "exit",
+                "penalty"
+              ],
+              "sections": [
+                {
+                  "section": "issues",
+                  "available": true,
+                  "matchedGroups": [],
+                  "contextFlags": []
+                },
+                {
+                  "section": "summary",
+                  "available": true,
+                  "matchedGroups": [],
+                  "contextFlags": []
+                }
+              ],
+              "contextFlags": [],
+              "missingGroups": [
+                "lease",
+                "exit",
+                "penalty"
+              ],
+              "reviewRequired": true,
+              "relevance": "not_evaluated",
+              "applicability": "not_determined",
+              "citationEligible": false
+            }
+          ],
+          "semanticReviewStatus": "pending",
+          "evidenceSufficiency": "not_determined",
+          "decisionAllowed": false
+        },
+        {
+          "issueId": "E2",
+          "reviewQuestion": "미지급 위약금의 보증금 공제와 공제 대상 채권의 한계는 무엇인가?",
+          "unknownFacts": [
+            "계약상 비용에 위약금을 포함한다는 별도 정의나 합의가 있는지 여부",
+            "위약금 청구를 둘러싼 중도 종료 사유와 경위",
+            "공제 내역의 통지 및 이의 제기 절차에 관한 별도 약정 여부"
+          ],
+          "screenedCandidateCount": 1,
+          "partialSignalCount": 1,
+          "noSignalCount": 0,
+          "unavailableCount": 0,
+          "retrievedCount": 2,
+          "pairs": [
+            {
+              "issueId": "E2",
+              "caseId": "197934",
+              "screenStatus": "screened_candidate",
+              "requiredGroups": [
+                "lease",
+                "deposit",
+                "deduction",
+                "penalty"
+              ],
+              "sections": [
+                {
+                  "section": "issues",
+                  "available": true,
+                  "matchedGroups": [
+                    "lease",
+                    "deposit",
+                    "deduction",
+                    "penalty"
+                  ],
+                  "contextFlags": []
+                },
+                {
+                  "section": "summary",
+                  "available": false,
+                  "matchedGroups": [],
+                  "contextFlags": []
+                }
+              ],
+              "contextFlags": [],
+              "missingGroups": [],
+              "reviewRequired": true,
+              "relevance": "not_evaluated",
+              "applicability": "not_determined",
+              "citationEligible": false
+            },
+            {
+              "issueId": "E2",
+              "caseId": "619427",
+              "screenStatus": "partial_signal",
+              "requiredGroups": [
+                "lease",
+                "deposit",
+                "deduction",
+                "penalty"
+              ],
+              "sections": [
+                {
+                  "section": "issues",
+                  "available": true,
+                  "matchedGroups": [
+                    "deduction"
+                  ],
+                  "contextFlags": []
+                },
+                {
+                  "section": "summary",
+                  "available": true,
+                  "matchedGroups": [
+                    "deduction"
+                  ],
+                  "contextFlags": []
+                }
+              ],
+              "contextFlags": [],
+              "missingGroups": [
+                "lease",
+                "deposit",
+                "penalty"
+              ],
+              "reviewRequired": true,
+              "relevance": "not_evaluated",
+              "applicability": "not_determined",
+              "citationEligible": false
+            }
+          ],
+          "semanticReviewStatus": "pending",
+          "evidenceSufficiency": "not_determined",
+          "decisionAllowed": false
+        }
+      ],
+      "modelCallCount": 0,
+      "semanticReviewPerformed": false,
+      "frequencyClaimAllowed": false,
+      "decisionAllowed": false,
+      "displayAllowed": false,
+      "notice": "Concept co-occurrence is a diagnostic retrieval signal, not a judicial holding, legal relevance score or sufficiency verdict. No signal does not exclude a relevant case. Review official case links for semantic classification, material differences, legal conditions, counterevidence and current law. No real text is returned, stored or sent to an AI provider."
+    },
+    "precedents": {
+      "selectionMode": "balanced",
+      "selectionComparison": {
+        "basis": "same_list_results_no_additional_api_calls",
+        "detailLimit": 6,
+        "balancedOrder": [
+          "621973",
+          "625939",
+          "170441",
+          "607827",
+          "197934",
+          "619427",
+          "184812",
+          "600561",
+          "219845",
+          "203156",
+          "607789",
+          "216655",
+          "616575",
+          "241887",
+          "177488",
+          "613239",
+          "625349",
+          "606219",
+          "223803",
+          "197473",
+          "608479",
+          "182671",
+          "616587",
+          "240739",
+          "171986",
+          "618173",
+          "238469",
+          "607831",
+          "239689",
+          "81502",
+          "613215",
+          "204555",
+          "616527",
+          "625365",
+          "600955",
+          "618087",
+          "240085",
+          "612859",
+          "220051",
+          "232831",
+          "625383",
+          "198570",
+          "616499",
+          "625351",
+          "76754",
+          "619493",
+          "616255",
+          "234829",
+          "608513",
+          "622235",
+          "224465",
+          "606703",
+          "615741",
+          "71451",
+          "622293",
+          "625971",
+          "618571",
+          "233365",
+          "224473",
+          "619479",
+          "239943",
+          "69504",
+          "622329",
+          "616719",
+          "220249",
+          "216749",
+          "224793",
+          "242073",
+          "139671",
+          "226439",
+          "239677",
+          "194808",
+          "144159",
+          "608343",
+          "179339",
+          "618551",
+          "143188",
+          "240125",
+          "170914",
+          "241731",
+          "144192",
+          "231863",
+          "172827",
+          "233293",
+          "209971"
+        ],
+        "metadataRankedOrder": [
+          "238469",
+          "606219",
+          "170441",
+          "618551",
+          "608513",
+          "607789",
+          "198570",
+          "600561",
+          "223803",
+          "139671",
+          "619427",
+          "625971",
+          "616575",
+          "239677",
+          "203156",
+          "613239",
+          "232831",
+          "616587",
+          "607827",
+          "600955",
+          "608479",
+          "224793",
+          "619479",
+          "220051",
+          "144159",
+          "618173",
+          "621973",
+          "625939",
+          "219845",
+          "144192",
+          "613215",
+          "184812",
+          "607831",
+          "241887",
+          "197934",
+          "618087",
+          "216655",
+          "616527",
+          "240739",
+          "216749",
+          "625383",
+          "625349",
+          "612859",
+          "239689",
+          "81502",
+          "619493",
+          "182671",
+          "616499",
+          "625365",
+          "194808",
+          "622235",
+          "204555",
+          "616255",
+          "625351",
+          "177488",
+          "622293",
+          "240085",
+          "606703",
+          "234829",
+          "197473",
+          "224465",
+          "618571",
+          "615741",
+          "171986",
+          "224473",
+          "616719",
+          "233365",
+          "76754",
+          "622329",
+          "239943",
+          "71451",
+          "226439",
+          "220249",
+          "69504",
+          "242073",
+          "179339",
+          "608343",
+          "143188",
+          "240125",
+          "170914",
+          "241731",
+          "172827",
+          "231863",
+          "209971",
+          "233293"
+        ],
+        "balancedSelected": [
+          "621973",
+          "625939",
+          "170441",
+          "607827",
+          "197934",
+          "619427"
+        ],
+        "metadataRankedSelected": [
+          "238469",
+          "606219",
+          "170441",
+          "618551",
+          "608513",
+          "607789"
+        ]
+      },
+      "calls": 12,
+      "budget": {
+        "max": 12,
+        "listMax": 6,
+        "detailMax": 6,
+        "unused": 0
+      },
+      "traces": [
+        {
+          "queryId": "Q1",
+          "issueIds": [
+            "F1"
+          ],
+          "purpose": "core",
+          "terms": [
+            "주택임대차 추가 관리비 부담"
+          ],
+          "page": 1,
+          "display": 30,
+          "court": "all",
+          "sort": "ddes",
+          "exact": false,
+          "source": "국가법령정보센터",
+          "status": "returned",
+          "total": 45,
+          "hasMore": true,
+          "returnedIds": [
+            "621973",
+            "625349",
+            "238469",
+            "240085",
+            "232831",
+            "625971",
+            "223303",
+            "622329",
+            "216655",
+            "215447",
+            "226507",
+            "226439",
+            "226083",
+            "217165",
+            "210591",
+            "224793",
+            "193117",
+            "185580",
+            "184812",
+            "197623",
+            "233937",
+            "224473",
+            "224465",
+            "197845",
+            "198570",
+            "204555",
+            "182173",
+            "178426",
+            "194856",
+            "182671"
+          ]
+        },
+        {
+          "queryId": "Q2",
+          "issueIds": [
+            "F1"
+          ],
+          "purpose": "limitation",
+          "terms": [
+            "비용 배분 기준"
+          ],
+          "page": 1,
+          "display": 30,
+          "court": "all",
+          "sort": "ddes",
+          "exact": false,
+          "source": "국가법령정보센터",
+          "status": "returned",
+          "total": 770,
+          "hasMore": true,
+          "returnedIds": [
+            "625939",
+            "623037",
+            "616575",
+            "616587",
+            "618577",
+            "616527",
+            "616499",
+            "623937",
+            "616255",
+            "612859",
+            "622981",
+            "609463",
+            "618571",
+            "616719",
+            "607831",
+            "616695",
+            "619479",
+            "606503",
+            "606175",
+            "606219",
+            "617205",
+            "622311",
+            "623977",
+            "619287",
+            "600561",
+            "606339",
+            "605589",
+            "606703",
+            "616725",
+            "619255"
+          ]
+        },
+        {
+          "queryId": "Q3",
+          "issueIds": [
+            "E1"
+          ],
+          "purpose": "core",
+          "terms": [
+            "주택임대차 중도 종료 위약금"
+          ],
+          "page": 1,
+          "display": 30,
+          "court": "all",
+          "sort": "ddes",
+          "exact": false,
+          "source": "국가법령정보센터",
+          "status": "returned",
+          "total": 1,
+          "hasMore": false,
+          "returnedIds": [
+            "170441"
+          ]
+        },
+        {
+          "queryId": "Q4",
+          "issueIds": [
+            "E1"
+          ],
+          "purpose": "limitation",
+          "terms": [
+            "위약금 감액"
+          ],
+          "page": 1,
+          "display": 30,
+          "court": "all",
+          "sort": "ddes",
+          "exact": false,
+          "source": "국가법령정보센터",
+          "status": "returned",
+          "total": 203,
+          "hasMore": true,
+          "returnedIds": [
+            "625865",
+            "607827",
+            "625365",
+            "625351",
+            "615741",
+            "241887",
+            "616725",
+            "241015",
+            "240739",
+            "239689",
+            "238797",
+            "239943",
+            "242073",
+            "608513",
+            "618551",
+            "241731",
+            "233293",
+            "223803",
+            "231863",
+            "240125",
+            "600327",
+            "608343",
+            "239677",
+            "220249",
+            "622843",
+            "219845",
+            "233365",
+            "234005",
+            "234829",
+            "220051"
+          ]
+        },
+        {
+          "queryId": "Q5",
+          "issueIds": [
+            "E2"
+          ],
+          "purpose": "core",
+          "terms": [
+            "임대차보증금 위약금 공제"
+          ],
+          "page": 1,
+          "display": 30,
+          "court": "all",
+          "sort": "ddes",
+          "exact": false,
+          "source": "국가법령정보센터",
+          "status": "returned",
+          "total": 24,
+          "hasMore": false,
+          "returnedIds": [
+            "232831",
+            "608513",
+            "220051",
+            "216749",
+            "197934",
+            "194808",
+            "179339",
+            "177488",
+            "170914",
+            "171986",
+            "172827",
+            "209971",
+            "600955",
+            "144192",
+            "143188",
+            "144577",
+            "144159",
+            "139671",
+            "69504",
+            "81502",
+            "71451",
+            "197473",
+            "203156",
+            "76754"
+          ]
+        },
+        {
+          "queryId": "Q6",
+          "issueIds": [
+            "E2"
+          ],
+          "purpose": "limitation",
+          "terms": [
+            "공제 대상 채권의 범위"
+          ],
+          "page": 1,
+          "display": 30,
+          "court": "all",
+          "sort": "ddes",
+          "exact": false,
+          "source": "국가법령정보센터",
+          "status": "returned",
+          "total": 978,
+          "hasMore": true,
+          "returnedIds": [
+            "624495",
+            "624247",
+            "625305",
+            "622977",
+            "623079",
+            "623035",
+            "619495",
+            "619427",
+            "618659",
+            "625867",
+            "616581",
+            "624883",
+            "625383",
+            "615769",
+            "622235",
+            "624539",
+            "613239",
+            "622293",
+            "625865",
+            "623989",
+            "619493",
+            "618173",
+            "618087",
+            "613215",
+            "609463",
+            "609479",
+            "608479",
+            "616653",
+            "616695",
+            "607789"
+          ]
+        }
+      ],
+      "candidateCount": 138,
+      "conflictingIds": [],
+      "unretrievedCandidateCount": 132,
+      "cases": [
+        {
+          "id": "621973",
+          "caseNumber": "2025다220617",
+          "court": "대법원",
+          "date": "20260508",
+          "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=621973",
+          "queryIds": [
+            "Q1"
+          ],
+          "issueIds": [
+            "F1"
+          ],
+          "purposes": [
+            "core"
+          ],
+          "aliases": [
+            "621973"
+          ],
+          "citationEligible": false,
+          "detailIdentity": {
+            "caseNumbers": [
+              "2025다220617",
+              "2025다220618"
+            ],
+            "court": "대법원",
+            "date": "20260508",
+            "match": "exact_tokens_and_normalized_court"
+          },
+          "status": "retrieved",
+          "retrievedAt": "2026-12-07T09:19:29.349Z",
+          "applicability": "not_determined",
+          "relevance": "not_evaluated",
+          "bodyLength": 3560,
+          "hasIssues": true,
+          "hasSummary": true
+        },
+        {
+          "id": "625939",
+          "caseNumber": "2023다275578",
+          "court": "대법원",
+          "date": "20260929",
+          "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625939",
+          "queryIds": [
+            "Q2"
+          ],
+          "issueIds": [
+            "F1"
+          ],
+          "purposes": [
+            "limitation"
+          ],
+          "aliases": [
+            "625939"
+          ],
+          "citationEligible": false,
+          "detailIdentity": {
+            "caseNumbers": [
+              "2023다275578"
+            ],
+            "court": "대법원",
+            "date": "20260929",
+            "match": "exact_tokens_and_normalized_court"
+          },
+          "status": "retrieved",
+          "retrievedAt": "2026-12-07T09:19:29.396Z",
+          "applicability": "not_determined",
+          "relevance": "not_evaluated",
+          "bodyLength": 11509,
+          "hasIssues": true,
+          "hasSummary": true
+        },
+        {
+          "id": "170441",
+          "caseNumber": "2009가합6212",
+          "court": "수원지방법원",
+          "date": "20100129",
+          "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=170441",
+          "queryIds": [
+            "Q3"
+          ],
+          "issueIds": [
+            "E1"
+          ],
+          "purposes": [
+            "core"
+          ],
+          "aliases": [
+            "170441"
+          ],
+          "citationEligible": false,
+          "detailIdentity": {
+            "caseNumbers": [
+              "2009가합6212"
+            ],
+            "court": "수원지방법원",
+            "date": "20100129",
+            "match": "exact_tokens_and_normalized_court"
+          },
+          "status": "retrieved",
+          "retrievedAt": "2026-12-07T09:19:29.536Z",
+          "applicability": "not_determined",
+          "relevance": "not_evaluated",
+          "bodyLength": 16445,
+          "hasIssues": false,
+          "hasSummary": false
+        },
+        {
+          "id": "607827",
+          "caseNumber": "2023다240299",
+          "court": "대법원",
+          "date": "20250724",
+          "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=607827",
+          "queryIds": [
+            "Q4"
+          ],
+          "issueIds": [
+            "E1"
+          ],
+          "purposes": [
+            "limitation"
+          ],
+          "aliases": [
+            "607827"
+          ],
+          "citationEligible": false,
+          "detailIdentity": {
+            "caseNumbers": [
+              "2023다240299"
+            ],
+            "court": "대법원",
+            "date": "20250724",
+            "match": "exact_tokens_and_normalized_court"
+          },
+          "status": "retrieved",
+          "retrievedAt": "2026-12-07T09:19:29.923Z",
+          "applicability": "not_determined",
+          "relevance": "not_evaluated",
+          "bodyLength": 43416,
+          "hasIssues": true,
+          "hasSummary": true
+        },
+        {
+          "id": "197934",
+          "caseNumber": "2017다224630",
+          "court": "대법원",
+          "date": "20171012",
+          "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=197934",
+          "queryIds": [
+            "Q5"
+          ],
+          "issueIds": [
+            "E2"
+          ],
+          "purposes": [
+            "core"
+          ],
+          "aliases": [
+            "197934"
+          ],
+          "citationEligible": false,
+          "detailIdentity": {
+            "caseNumbers": [
+              "2017다224630",
+              "2017다224647"
+            ],
+            "court": "대법원",
+            "date": "20171012",
+            "match": "exact_tokens_and_normalized_court"
+          },
+          "status": "retrieved",
+          "retrievedAt": "2026-12-07T09:19:29.349Z",
+          "applicability": "not_determined",
+          "relevance": "not_evaluated",
+          "bodyLength": 3224,
+          "hasIssues": true,
+          "hasSummary": false
+        },
+        {
+          "id": "619427",
+          "caseNumber": "2025다210218",
+          "court": "대법원",
+          "date": "20260409",
+          "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=619427",
+          "queryIds": [
+            "Q6"
+          ],
+          "issueIds": [
+            "E2"
+          ],
+          "purposes": [
+            "limitation"
+          ],
+          "aliases": [
+            "619427"
+          ],
+          "citationEligible": false,
+          "detailIdentity": {
+            "caseNumbers": [
+              "2025다210218"
+            ],
+            "court": "대법원",
+            "date": "20260409",
+            "match": "exact_tokens_and_normalized_court"
+          },
+          "status": "retrieved",
+          "retrievedAt": "2026-12-07T09:19:29.358Z",
+          "applicability": "not_determined",
+          "relevance": "not_evaluated",
+          "bodyLength": 2592,
+          "hasIssues": true,
+          "hasSummary": true
+        }
+      ],
+      "coverage": [
+        {
+          "issueId": "F1",
+          "searches": 2,
+          "successfulSearches": 2,
+          "retrievedCases": 2,
+          "limitationSearch": "searched_not_evaluated",
+          "limitationCandidateRetrieved": true,
+          "deferred": null,
+          "status": "review_required"
+        },
+        {
+          "issueId": "E1",
+          "searches": 2,
+          "successfulSearches": 2,
+          "retrievedCases": 2,
+          "limitationSearch": "searched_not_evaluated",
+          "limitationCandidateRetrieved": true,
+          "deferred": null,
+          "status": "review_required"
+        },
+        {
+          "issueId": "E2",
+          "searches": 2,
+          "successfulSearches": 2,
+          "retrievedCases": 2,
+          "limitationSearch": "searched_not_evaluated",
+          "limitationCandidateRetrieved": true,
+          "deferred": null,
+          "status": "review_required"
+        }
+      ],
+      "decisionAllowed": false,
+      "notice": "Search is bounded; balanced mode samples civil cases across decision dates, not verified relevance. No result does not mean safe. Full texts are not legally reviewed and must not be persisted or sent to another provider before privacy review."
+    },
+    "callBudget": {
+      "model": 0,
+      "embedding": 0,
+      "ocr": 0,
+      "lawMax": 12,
+      "lawAttempted": 12,
+      "supabaseMax": 7,
+      "supabaseAttempted": 7
+    },
+    "decisionAllowed": false,
+    "displayAllowed": false,
+    "notice": "검색 연결·호출 예산 및 개념 일치 신호만 검증한다. 검색 결과 없음은 안전 또는 반증이 아니다. 후보의 법적 의미와 분쟁 경로 근거는 미검증. 실제 판결문 및 법령 본문은 외부 AI에 전달하거나 응답/저장하지 않는다.",
+    "provider": "none",
+    "stage": "hypothesis_search"
+  }
+}
