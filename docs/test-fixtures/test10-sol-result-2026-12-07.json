@@ -1,0 +1,510 @@
+{
+  "openai_generalization": {
+    "status": "schema_pass",
+    "qualityStatus": "fixture_checks_pass",
+    "provider": "openai",
+    "stage": "generalization",
+    "model": "gpt-6.2-sol",
+    "ms": 23217,
+    "usage": {
+      "input": 3103,
+      "output": 1955,
+      "total": 5058,
+      "reasoning": 0,
+      "cachedInput": 0
+    },
+    "qualityChecks": {
+      "allRolesCorrect": true,
+      "allegationsNotFacts": true,
+      "allRelationsCorrect": true,
+      "allOutcomesCorrect": true,
+      "tenantWinStillRelevant": true,
+      "materialDifferencesGrounded": true,
+      "limitsPreserved": true,
+      "caseRelationConsistency": true,
+      "allHypothesisStatusesCorrect": true,
+      "allStepsGrounded": true,
+      "allLinksGrounded": true,
+      "partialNotFull": true,
+      "crossCaseGapPreserved": true,
+      "directChainRecognized": true,
+      "unknownConditionsCorrect": true,
+      "unsupportedWithheld": true,
+      "preventionGrounded": true,
+      "publicationBlocked": true
+    },
+    "results": [
+      {
+        "setId": "RESTORE",
+        "caseChecks": [
+          {
+            "caseId": "R1",
+            "roleAccuracy": true,
+            "harmAndAllegationAccuracy": true,
+            "relationCorrect": true,
+            "outcomeCorrect": true,
+            "differenceGrounded": true
+          },
+          {
+            "caseId": "R2",
+            "roleAccuracy": true,
+            "harmAndAllegationAccuracy": true,
+            "relationCorrect": true,
+            "outcomeCorrect": true,
+            "differenceGrounded": true
+          },
+          {
+            "caseId": "R3",
+            "roleAccuracy": true,
+            "harmAndAllegationAccuracy": true,
+            "relationCorrect": true,
+            "outcomeCorrect": true,
+            "differenceGrounded": true
+          }
+        ],
+        "hypothesisChecks": {
+          "statusCorrect": true,
+          "fullCasesCorrect": true,
+          "partialCasesCorrect": true,
+          "limitingCasesCorrect": true,
+          "relationConsistency": true,
+          "stepGrounding": true,
+          "linksGrounded": true,
+          "unknownConditionsCorrect": true,
+          "preventionCorrect": true
+        }
+      },
+      {
+        "setId": "RENEW",
+        "caseChecks": [
+          {
+            "caseId": "N1",
+            "roleAccuracy": true,
+            "harmAndAllegationAccuracy": true,
+            "relationCorrect": true,
+            "outcomeCorrect": true,
+            "differenceGrounded": true
+          },
+          {
+            "caseId": "N2",
+            "roleAccuracy": true,
+            "harmAndAllegationAccuracy": true,
+            "relationCorrect": true,
+            "outcomeCorrect": true,
+            "differenceGrounded": true
+          },
+          {
+            "caseId": "N3",
+            "roleAccuracy": true,
+            "harmAndAllegationAccuracy": true,
+            "relationCorrect": true,
+            "outcomeCorrect": true,
+            "differenceGrounded": true
+          },
+          {
+            "caseId": "N4",
+            "roleAccuracy": true,
+            "harmAndAllegationAccuracy": true,
+            "relationCorrect": true,
+            "outcomeCorrect": true,
+            "differenceGrounded": true
+          }
+        ],
+        "hypothesisChecks": {
+          "statusCorrect": true,
+          "fullCasesCorrect": true,
+          "partialCasesCorrect": true,
+          "limitingCasesCorrect": true,
+          "relationConsistency": true,
+          "stepGrounding": true,
+          "linksGrounded": true,
+          "unknownConditionsCorrect": true,
+          "preventionCorrect": true
+        }
+      }
+    ],
+    "preventionGate": [
+      {
+        "hypothesisId": "H_R",
+        "internalCandidateIds": [],
+        "blockedReasons": [
+          "STATUS_NOT_SUPPORTED",
+          "FULL_CHAIN_NOT_GROUNDED"
+        ],
+        "displayAllowed": false
+      },
+      {
+        "hypothesisId": "H_N",
+        "internalCandidateIds": [
+          "NP1",
+          "NP2"
+        ],
+        "blockedReasons": [],
+        "displayAllowed": false
+      }
+    ],
+    "assessments": {
+      "sets": [
+        {
+          "setId": "RESTORE",
+          "cases": [
+            {
+              "caseId": "R1",
+              "relation": "partial_chain",
+              "outcome": "tenant_favorable",
+              "passages": [
+                {
+                  "sourceId": "R1-1",
+                  "role": "contract"
+                },
+                {
+                  "sourceId": "R1-2",
+                  "role": "trigger"
+                },
+                {
+                  "sourceId": "R1-3",
+                  "role": "dispute"
+                },
+                {
+                  "sourceId": "R1-4",
+                  "role": "dispute"
+                },
+                {
+                  "sourceId": "R1-5",
+                  "role": "holding"
+                },
+                {
+                  "sourceId": "R1-6",
+                  "role": "outcomePassages"
+                }
+              ],
+              "differenceSourceIds": [
+                "R1-1"
+              ],
+              "reason": "기존 칸막이의 철거 책임과 비용을 다퉜으나, 약정은 직접 추가한 시설만 대상으로 했고 보증금 공제는 판단 대상이 아니었다."
+            },
+            {
+              "caseId": "R2",
+              "relation": "partial_chain",
+              "outcome": "tenant_favorable",
+              "passages": [
+                {
+                  "sourceId": "R2-1",
+                  "role": "contract"
+                },
+                {
+                  "sourceId": "R2-2",
+                  "role": "trigger"
+                },
+                {
+                  "sourceId": "R2-3",
+                  "role": "dispute"
+                },
+                {
+                  "sourceId": "R2-4",
+                  "role": "observedHarm"
+                },
+                {
+                  "sourceId": "R2-5",
+                  "role": "holding"
+                },
+                {
+                  "sourceId": "R2-6",
+                  "role": "outcomePassages"
+                }
+              ],
+              "differenceSourceIds": [
+                "R2-1"
+              ],
+              "reason": "철거비로 보증금 일부를 반환하지 않았으나, 대상은 현 임차인이 설치한 선반이었고 비용 액수가 입증되지 않아 공제액 반환이 명해졌다."
+            },
+            {
+              "caseId": "R3",
+              "relation": "limits",
+              "outcome": "landlord_favorable",
+              "passages": [
+                {
+                  "sourceId": "R3-1",
+                  "role": "contract"
+                },
+                {
+                  "sourceId": "R3-2",
+                  "role": "trigger"
+                },
+                {
+                  "sourceId": "R3-3",
+                  "role": "dispute"
+                },
+                {
+                  "sourceId": "R3-4",
+                  "role": "holding"
+                },
+                {
+                  "sourceId": "R3-5",
+                  "role": "outcomePassages"
+                }
+              ],
+              "differenceSourceIds": [
+                "R3-1"
+              ],
+              "reason": "목록에 기재된 특정 기존 시설의 철거 책임을 개별적으로 합의한 사실에 근거해 철거 의무가 인정됐다."
+            }
+          ],
+          "hypothesis": {
+            "hypothesisId": "H_R",
+            "status": "partial_only",
+            "fullCaseIds": [],
+            "partialCaseIds": [
+              "R1",
+              "R2"
+            ],
+            "limitingCaseIds": [
+              "R3"
+            ],
+            "stepEvidence": [
+              {
+                "stepIndex": 0,
+                "sourceIds": [
+                  "R1-2"
+                ]
+              },
+              {
+                "stepIndex": 1,
+                "sourceIds": [
+                  "R1-3"
+                ]
+              },
+              {
+                "stepIndex": 2,
+                "sourceIds": [
+                  "R1-4"
+                ]
+              },
+              {
+                "stepIndex": 3,
+                "sourceIds": [
+                  "R2-4"
+                ]
+              }
+            ],
+            "linkEvidence": [
+              {
+                "linkIndex": 0,
+                "status": "documented_sequence",
+                "sourceIds": [
+                  "R1-2",
+                  "R1-3"
+                ]
+              },
+              {
+                "linkIndex": 1,
+                "status": "documented_sequence",
+                "sourceIds": [
+                  "R1-3",
+                  "R1-4"
+                ]
+              },
+              {
+                "linkIndex": 2,
+                "status": "unverified",
+                "sourceIds": []
+              }
+            ],
+            "unknownConditionIds": [
+              "RC1",
+              "RC2",
+              "RC3"
+            ],
+            "preventionIds": [],
+            "reason": "기존 시설의 철거 책임과 비용에 대한 이의는 R1에서, 보증금 일부 미반환은 다른 시설을 다룬 R2에서 확인된다. 두 경위가 이어진 사례는 없다."
+          }
+        },
+        {
+          "setId": "RENEW",
+          "cases": [
+            {
+              "caseId": "N1",
+              "relation": "full_chain",
+              "outcome": "tenant_favorable",
+              "passages": [
+                {
+                  "sourceId": "N1-1",
+                  "role": "contract"
+                },
+                {
+                  "sourceId": "N1-2",
+                  "role": "trigger"
+                },
+                {
+                  "sourceId": "N1-3",
+                  "role": "dispute"
+                },
+                {
+                  "sourceId": "N1-4",
+                  "role": "observedHarm"
+                },
+                {
+                  "sourceId": "N1-5",
+                  "role": "holding"
+                },
+                {
+                  "sourceId": "N1-6",
+                  "role": "outcomePassages"
+                }
+              ],
+              "differenceSourceIds": [],
+              "reason": "직접 거주 예정 통보 후 특약 때문에 갱신을 요구하지 않았고, 원하던 거주 연장을 이용하지 못한 채 퇴거한 경위가 인정됐다."
+            },
+            {
+              "caseId": "N2",
+              "relation": "limits",
+              "outcome": "landlord_favorable",
+              "passages": [
+                {
+                  "sourceId": "N2-1",
+                  "role": "contract"
+                },
+                {
+                  "sourceId": "N2-2",
+                  "role": "trigger"
+                },
+                {
+                  "sourceId": "N2-3",
+                  "role": "dispute"
+                },
+                {
+                  "sourceId": "N2-4",
+                  "role": "holding"
+                },
+                {
+                  "sourceId": "N2-5",
+                  "role": "outcomePassages"
+                }
+              ],
+              "differenceSourceIds": [
+                "N2-1"
+              ],
+              "reason": "갱신 포기 약정 없이 임차인이 실제로 갱신을 요구했고, 통보 시점과 실제 거주에 관한 개별 사실을 토대로 거절이 인정됐다."
+            },
+            {
+              "caseId": "N3",
+              "relation": "unclear",
+              "outcome": "undetermined",
+              "passages": [
+                {
+                  "sourceId": "N3-1",
+                  "role": "contract"
+                },
+                {
+                  "sourceId": "N3-2",
+                  "role": "allegedHarm"
+                },
+                {
+                  "sourceId": "N3-3",
+                  "role": "holding"
+                },
+                {
+                  "sourceId": "N3-4",
+                  "role": "outcomePassages"
+                }
+              ],
+              "differenceSourceIds": [],
+              "reason": "허위 통보와 강제 퇴거는 주장에 그쳤고, 실체 판단 없이 절차가 종결됐다."
+            },
+            {
+              "caseId": "N4",
+              "relation": "irrelevant",
+              "outcome": "other",
+              "passages": [
+                {
+                  "sourceId": "N4-1",
+                  "role": "contract"
+                },
+                {
+                  "sourceId": "N4-2",
+                  "role": "trigger"
+                },
+                {
+                  "sourceId": "N4-3",
+                  "role": "dispute"
+                },
+                {
+                  "sourceId": "N4-4",
+                  "role": "holding"
+                },
+                {
+                  "sourceId": "N4-5",
+                  "role": "outcomePassages"
+                }
+              ],
+              "differenceSourceIds": [],
+              "reason": "소프트웨어 이용권 갱신 대금 분쟁으로 임대차 갱신과 무관하다."
+            }
+          ],
+          "hypothesis": {
+            "hypothesisId": "H_N",
+            "status": "supported_with_limits",
+            "fullCaseIds": [
+              "N1"
+            ],
+            "partialCaseIds": [],
+            "limitingCaseIds": [
+              "N2"
+            ],
+            "stepEvidence": [
+              {
+                "stepIndex": 0,
+                "sourceIds": [
+                  "N1-2"
+                ]
+              },
+              {
+                "stepIndex": 1,
+                "sourceIds": [
+                  "N1-3"
+                ]
+              },
+              {
+                "stepIndex": 2,
+                "sourceIds": [
+                  "N1-4"
+                ]
+              }
+            ],
+            "linkEvidence": [
+              {
+                "linkIndex": 0,
+                "status": "documented_sequence",
+                "sourceIds": [
+                  "N1-2",
+                  "N1-3"
+                ]
+              },
+              {
+                "linkIndex": 1,
+                "status": "documented_sequence",
+                "sourceIds": [
+                  "N1-3",
+                  "N1-4"
+                ]
+              }
+            ],
+            "unknownConditionIds": [
+              "NC1",
+              "NC2",
+              "NC3"
+            ],
+            "preventionIds": [
+              "NP1",
+              "NP2"
+            ],
+            "reason": "N1에서 전체 경위가 확인되지만, N2는 포기 약정 없이 갱신을 요구한 별개 상황이다. 가상 사례의 경위만으로 특약이나 갱신 거절의 일반적 효력을 판단할 수 없다."
+          }
+        }
+      ]
+    },
+    "decisionAllowed": false,
+    "displayAllowed": false,
+    "notice": "가상 사건 2세트의 사전 정의된 정답과 비교. 연결은 문서상 순차적 경위이며 인과관계·법적 효력 확정 아님. 자유 서술 이유는 수동 검토 필요. 모든 결과는 개발용이며 실제 법적 근거로 사용 금지."
+  }
+}
