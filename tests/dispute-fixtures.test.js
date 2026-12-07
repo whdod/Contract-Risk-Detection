@@ -23,3 +23,7 @@ x=copy();x.hypotheses[0].stepEvidence=[];checkDiagnostic(x,'hypotheses[0].stepEv
 for(const field of ['supportCaseIds','partialCaseIds','limitingCaseIds','preventionIds']){x=copy();x.hypotheses[1].stepEvidence=[];x.hypotheses[1][field]=[field==='preventionIds'?'P1':'S1'];checkDiagnostic(x,'hypotheses[1].stepEvidence','ARRAY_LENGTH_MISMATCH')}
 x=copy();x.hypotheses[1].stepEvidence=[];x.hypotheses[1].status='supported_with_limits';checkDiagnostic(x,'hypotheses[1].stepEvidence','ARRAY_LENGTH_MISMATCH');
 x=copy();x.hypotheses[1].stepEvidence.pop();checkDiagnostic(x,'hypotheses[1].stepEvidence','ARRAY_LENGTH_MISMATCH');
+
+const passed=v(ideal);assert.deepEqual(passed.preventionGate.find(p=>p.hypothesisId==='H1').internalCandidateIds,['P1','P2']);assert.deepEqual(passed.preventionGate.find(p=>p.hypothesisId==='H2').internalCandidateIds,[]);
+x=copy();x.hypotheses[1].status='contradicted';x.hypotheses[1].preventionIds=['P3'];x.hypotheses[1].limitingCaseIds=['S6'];const unsafe=v(x);assert.equal(unsafe.qualityChecks.unsupportedWithheld,false);assert.ok(unsafe.preventionGate.every(p=>p.internalCandidateIds.length===0&&p.displayAllowed===false));assert.ok(unsafe.preventionGate.find(p=>p.hypothesisId==='H2').blockedReasons.includes('STATUS_NOT_SUPPORTED'));
+x=copy();x.hypotheses[0].preventionIds=['P3'];const unsafeMain=v(x);assert.equal(unsafeMain.qualityChecks.preventionGrounded,false);assert.ok(unsafeMain.preventionGate.every(p=>p.internalCandidateIds.length===0));
