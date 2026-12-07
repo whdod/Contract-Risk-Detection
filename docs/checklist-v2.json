@@ -1045,50 +1045,111 @@
   ],
   "visitExamplePolicy": {
     "date": "2026-12-07",
-    "asset": "assets/visit-examples.webp",
-    "source": "ChatGPT에서 생성한 가상 부동산 점검 이미지 시안에서 사진 부분을 분리하여 최적화한 2열 6행 WebP",
-    "dimensions": [
-      320,
-      480
-    ],
-    "bytes": 5218,
-    "gitBlob": "d9f8c138dd4fa79cb85774f56801ec6dfd390acc",
+    "asset": "assets/visit-*-{good,bad}.webp",
+    "source": "ChatGPT 생성 원본 1536×1024 시안에서 12개 사진을 직접 분리. 원본 크롭 크기 유지, WebP 품질 88. 세탁기 이미지는 작동 표시와 오류 코드를 살리기 위해 원본의 O/X 표시 일부 보존.",
+    "bytes": 40566,
     "examples": {
       "3-3": {
-        "row": 0,
         "good": "물자국이나 곰팡이가 보이지 않는 벽 모서리",
         "bad": "검은 곰팡이와 누수 흔적이 보이는 모서리",
-        "tip": "겉으로 깨끗해도 습기나 숨은 누수는 별도로 확인하세요."
+        "tip": "겉으로 깨끗해도 습기나 숨은 누수는 별도로 확인하세요.",
+        "images": [
+          {
+            "src": "/assets/visit-wall-good.webp",
+            "width": 229,
+            "height": 106
+          },
+          {
+            "src": "/assets/visit-wall-bad.webp",
+            "width": 215,
+            "height": 106
+          }
+        ]
       },
       "3-0": {
-        "row": 1,
         "good": "낮에 자연광이 들어오는 창",
         "bad": "외부 벽에 가려 빛이 부족한 창",
-        "tip": "환기는 창문을 직접 열어 확인하세요."
+        "tip": "환기는 창문을 직접 열어 확인하세요.",
+        "images": [
+          {
+            "src": "/assets/visit-light-good.webp",
+            "width": 233,
+            "height": 106
+          },
+          {
+            "src": "/assets/visit-light-bad.webp",
+            "width": 225,
+            "height": 106
+          }
+        ]
       },
       "3-7": {
-        "row": 2,
         "good": "물이 고르게 나오는 샤워기",
         "bad": "물이 약하게 나오는 샤워기",
-        "tip": "온수와 배수 상태도 직접 확인하세요."
+        "tip": "온수와 배수 상태도 직접 확인하세요.",
+        "images": [
+          {
+            "src": "/assets/visit-water-good.webp",
+            "width": 230,
+            "height": 106
+          },
+          {
+            "src": "/assets/visit-water-bad.webp",
+            "width": 214,
+            "height": 106
+          }
+        ]
       },
       "3-8": {
-        "row": 3,
         "good": "온도가 표시되는 조절기",
         "bad": "오류가 표시되는 조절기",
-        "tip": "표시만으로 정상 작동을 판단할 수 없어요. 실제 난방·온수를 확인하세요."
+        "tip": "표시만으로 정상 작동을 판단할 수 없어요. 실제 난방·온수를 확인하세요.",
+        "images": [
+          {
+            "src": "/assets/visit-boiler-good.webp",
+            "width": 233,
+            "height": 105
+          },
+          {
+            "src": "/assets/visit-boiler-bad.webp",
+            "width": 224,
+            "height": 105
+          }
+        ]
       },
       "3-6": {
-        "row": 4,
         "good": "작동 중인 세탁기 예시",
         "bad": "오류 코드가 표시된 세탁기",
-        "tip": "직접 작동시켜 보고 수리 책임도 확인하세요."
+        "tip": "직접 작동시켜 보고 수리 책임도 확인하세요.",
+        "images": [
+          {
+            "src": "/assets/visit-washer-good.webp",
+            "width": 231,
+            "height": 131
+          },
+          {
+            "src": "/assets/visit-washer-bad.webp",
+            "width": 215,
+            "height": 131
+          }
+        ]
       },
       "3-2": {
-        "row": 5,
         "good": "구획과 공간이 확보된 주차장",
         "bad": "도로에 차량이 빽빽하게 주차된 모습",
-        "tip": "주차 가능 여부와 추가 비용은 직접 확인하세요."
+        "tip": "주차 가능 여부와 추가 비용은 직접 확인하세요.",
+        "images": [
+          {
+            "src": "/assets/visit-parking-good.webp",
+            "width": 232,
+            "height": 100
+          },
+          {
+            "src": "/assets/visit-parking-bad.webp",
+            "width": 224,
+            "height": 100
+          }
+        ]
       }
     },
     "notIncluded": [
@@ -1096,6 +1157,84 @@
       "입주 청소: 적합한 생성 예시 부재",
       "기존 하자 기록·소음·가구 배치: 행동 중심 안내 유지"
     ],
-    "principle": "O/X는 눈으로 확인할 수 있는 예시이며 계약 안전·설비 성능 보장이 아님. 펼친 항목에 한하여 표시."
+    "principle": "O/X는 눈으로 확인할 수 있는 예시이며 계약 안전·설비 성능 보장이 아님. 펼친 항목에 한하여 표시.",
+    "previousAsset": "assets/visit-examples.webp",
+    "images": {
+      "visit-wall-good.webp": {
+        "width": 229,
+        "height": 106,
+        "bytes": 790
+      },
+      "visit-wall-bad.webp": {
+        "width": 215,
+        "height": 106,
+        "bytes": 2538
+      },
+      "visit-light-good.webp": {
+        "width": 233,
+        "height": 106,
+        "bytes": 2662
+      },
+      "visit-light-bad.webp": {
+        "width": 225,
+        "height": 106,
+        "bytes": 1214
+      },
+      "visit-water-good.webp": {
+        "width": 230,
+        "height": 106,
+        "bytes": 4352
+      },
+      "visit-water-bad.webp": {
+        "width": 214,
+        "height": 106,
+        "bytes": 2564
+      },
+      "visit-boiler-good.webp": {
+        "width": 233,
+        "height": 105,
+        "bytes": 1776
+      },
+      "visit-boiler-bad.webp": {
+        "width": 224,
+        "height": 105,
+        "bytes": 1538
+      },
+      "visit-washer-good.webp": {
+        "width": 231,
+        "height": 131,
+        "bytes": 5354
+      },
+      "visit-washer-bad.webp": {
+        "width": 215,
+        "height": 131,
+        "bytes": 5582
+      },
+      "visit-parking-good.webp": {
+        "width": 232,
+        "height": 100,
+        "bytes": 4912
+      },
+      "visit-parking-bad.webp": {
+        "width": 224,
+        "height": 100,
+        "bytes": 7284
+      }
+    },
+    "display": "독립 img 요소, 고유 width/height, lazy loading, height auto, PC 438px 이내 2열, 모바일 가용 폭 2열. 배경 스프라이트 및 고정 2:1 비율 제거.",
+    "gitBlobs": {
+      "assets/visit-wall-good.webp": "473580e87b81af2aa9757a07b46c09a33d92d0c5",
+      "assets/visit-wall-bad.webp": "8eb5a35926cbcfd7fe611c26c7b6c2c6abdf82e8",
+      "assets/visit-light-good.webp": "896922e675f0a4af02d872809402d08d0749550b",
+      "assets/visit-light-bad.webp": "97945aa0305f2acdd02b4c19cc30a753bac577c4",
+      "assets/visit-water-good.webp": "b5c03cd77d6b7966d1dfab1a7f907a0a1902f714",
+      "assets/visit-water-bad.webp": "8cabfddf22097df9aa1bb62e1e1c1be940a9d03e",
+      "assets/visit-boiler-good.webp": "6f542761a97a7453fec397c889cb5f4def9f71e2",
+      "assets/visit-boiler-bad.webp": "e4a963fb46da5f7126d1e8bb840bba07df82b40b",
+      "assets/visit-washer-good.webp": "ecc017d7d82c9dd9a4b792099de5412deb4652b4",
+      "assets/visit-washer-bad.webp": "38f7513190eaa945a6dd7ece9c0e3e1406700f0d",
+      "assets/visit-parking-good.webp": "60460225b50c2b9fbbaeb92d29dc9eeb454db577",
+      "assets/visit-parking-bad.webp": "7db3605f566da600245a295a9c49bf3215fef11a"
+    }
   }
 }
