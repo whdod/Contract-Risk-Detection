@@ -42,7 +42,7 @@ module.exports=async(req,res)=>{
   }
   if(b.stage==='dispute'){
    const r=await generateSyntheticJson({provider:b.provider,...disputeFixture()});
-   let checked;try{checked=validateDisputeFixture(r.value)}catch(e){return res.status(422).json({status:'schema_rejected',provider:b.provider,stage:b.stage,model:r.model??r.requestedModel,ms:r.ms,usage:r.usage,error:'DISPUTE_SCHEMA_INVALID',decisionAllowed:false,displayAllowed:false})}
+   let checked;try{checked=validateDisputeFixture(r.value)}catch(e){return res.status(422).json({status:'schema_rejected',provider:b.provider,stage:b.stage,model:r.model??r.requestedModel,ms:r.ms,usage:r.usage,error:'DISPUTE_SCHEMA_INVALID',diagnostic:e.message==='DISPUTE_SCHEMA_INVALID'?(e.diagnostic??{code:'UNKNOWN_VALIDATION_ERROR'}):{code:'INTERNAL_VALIDATOR_ERROR'},decisionAllowed:false,displayAllowed:false})}
    return res.status(200).json({status:'schema_pass',qualityStatus:Object.values(checked.qualityChecks).every(Boolean)?'fixture_checks_pass':'fixture_checks_failed',provider:b.provider,stage:b.stage,model:r.model??r.requestedModel,ms:r.ms,usage:r.usage,...checked});
   }
   if(b.stage==='priority'){
