@@ -1,0 +1,14 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {buildReplay,runHypothesisSearch}=require('../lib/hypothesis-search-test');
+const source=require('../docs/test-fixtures/test11-sol-result-2026-12-07.json').openai_hypothesis;
+const {specs}=require('../docs/test-fixtures/test12-search-replay-v1.json');
+const {retrievePrecedents}=require('../lib/precedent-retrieval');
+const {validateSearchPlan}=require('../lib/legal-issue-plan');
+const r=buildReplay(source,specs);
+assert.equal(r.queries.length,6);assert.equal(r.deferredTerms.length,3);
+assert.throws(()=>validateSearchPlan(r.issuePlan,{queries:r.queries,deferred:[]}),/SEARCH_PLAN_INVALID/);
+const plan=validateSearchPlan(r.issuePlan,{queries:r.queries,deferred:[]},{maxQueries:6});
+let list=0,detail=0,direct=0,keyword=0;
+const client={searchCasePage:async()=>{const id=String(++list);return {rows:[{id,caseNumber:'2024다'+id,court:'대법원',date:'20240101',caseType:'민사'}],total:1,hasMore:false}},getCase:async id=>{detail++;return {id,caseNumber:'2024다'+id,court:'대법원',date:'20240101',issues:'가상 임대차',summary:'가상 요지',body:'PRIVATE_BODY_SENTINEL'}}};
+(async()=>{const result=await runHypothesisSearch({client,direct:async()=>{direct++;return []},keyword:async()=>{keyword++;return {results:[]}}});assert.equal(list,6);assert.equal(detail,6);assert.equal(direct,1);assert.equal(keyword,6);assert.equal(result.callBudget.model,0);assert.equal(result.callBudget.lawAttempted,12);assert.equal(result.displayAllowed,false);assert.ok(!JSON.stringify(result).includes('PRIVATE_BODY_SENTINEL'));assert.ok(result.results.every(x=>x.semanticReviewStatus==='pending'));assert.equal(result.precedents.budget.listMax,6);assert.equal(result.precedents.budget.detailMax,6);})().catch(e=>{console.error(e);process.exitCode=1});

@@ -1,0 +1,168 @@
+{
+  "version": "test12-v1",
+  "source": "test11-sol-result-2026-12-07.json",
+  "synthetic": true,
+  "specs": [
+    {
+      "id": "F1",
+      "setId": "FEES",
+      "question": "추가 관리비의 부담 범위와 중복 청구에 관한 분쟁 경로는 무엇인가?",
+      "selectedLimitation": "비용 배분 기준",
+      "rationale": "추가 비용의 귀속·배분 제한을 확인한다. 중복 청구는 별도 미실행 검색어로 남긴다.",
+      "groups": {
+        "lease": [
+          "임대차",
+          "임차인",
+          "임대인"
+        ],
+        "fee": [
+          "관리비",
+          "관리 비용",
+          "관리비용"
+        ],
+        "scope": [
+          "배분",
+          "부담",
+          "분담",
+          "정산",
+          "중복"
+        ]
+      }
+    },
+    {
+      "id": "E1",
+      "setId": "EXIT",
+      "question": "중도 종료 사유에 따른 위약금 부담 및 제한은 무엇인가?",
+      "selectedLimitation": "위약금 감액",
+      "rationale": "위약금 부담의 제한을 찾는 구체적 법률 용어를 우선한다.",
+      "groups": {
+        "lease": [
+          "임대차",
+          "임차인",
+          "임대인"
+        ],
+        "exit": [
+          "중도 해지",
+          "중도 종료",
+          "계약 해지",
+          "계약 종료",
+          "해약"
+        ],
+        "penalty": [
+          "위약금",
+          "손해배상액의 예정",
+          "위약벌"
+        ]
+      }
+    },
+    {
+      "id": "E2",
+      "setId": "EXIT",
+      "question": "미지급 위약금의 보증금 공제와 공제 대상 채권의 한계는 무엇인가?",
+      "selectedLimitation": "공제 대상 채권의 범위",
+      "rationale": "E1의 위약금 효력과 구분하여 보증금 공제 대상 채권의 범위를 탐색한다.",
+      "groups": {
+        "lease": [
+          "임대차",
+          "임차인",
+          "임대인"
+        ],
+        "deposit": [
+          "보증금"
+        ],
+        "deduction": [
+          "공제",
+          "상계",
+          "정산"
+        ],
+        "penalty": [
+          "위약금",
+          "손해배상액의 예정",
+          "위약벌"
+        ]
+      }
+    }
+  ],
+  "selectedQueries": [
+    {
+      "issueIds": [
+        "F1"
+      ],
+      "purpose": "core",
+      "terms": [
+        "주택임대차 추가 관리비 부담"
+      ],
+      "question": "추가 관리비의 부담 범위와 중복 청구에 관한 분쟁 경로는 무엇인가?"
+    },
+    {
+      "issueIds": [
+        "F1"
+      ],
+      "purpose": "limitation",
+      "terms": [
+        "비용 배분 기준"
+      ],
+      "question": "추가 관리비의 부담 범위와 중복 청구에 관한 분쟁 경로는 무엇인가?"
+    },
+    {
+      "issueIds": [
+        "E1"
+      ],
+      "purpose": "core",
+      "terms": [
+        "주택임대차 중도 종료 위약금"
+      ],
+      "question": "중도 종료 사유에 따른 위약금 부담 및 제한은 무엇인가?"
+    },
+    {
+      "issueIds": [
+        "E1"
+      ],
+      "purpose": "limitation",
+      "terms": [
+        "위약금 감액"
+      ],
+      "question": "중도 종료 사유에 따른 위약금 부담 및 제한은 무엇인가?"
+    },
+    {
+      "issueIds": [
+        "E2"
+      ],
+      "purpose": "core",
+      "terms": [
+        "임대차보증금 위약금 공제"
+      ],
+      "question": "미지급 위약금의 보증금 공제와 공제 대상 채권의 한계는 무엇인가?"
+    },
+    {
+      "issueIds": [
+        "E2"
+      ],
+      "purpose": "limitation",
+      "terms": [
+        "공제 대상 채권의 범위"
+      ],
+      "question": "미지급 위약금의 보증금 공제와 공제 대상 채권의 한계는 무엇인가?"
+    }
+  ],
+  "deferredTerms": [
+    {
+      "issueId": "F1",
+      "purpose": "limitation",
+      "term": "관리비 중복 청구",
+      "reason": "12-call budget: one core and one limitation list per hypothesis"
+    },
+    {
+      "issueId": "E1",
+      "purpose": "limitation",
+      "term": "종료 사유와 귀책",
+      "reason": "12-call budget: one core and one limitation list per hypothesis"
+    },
+    {
+      "issueId": "E2",
+      "purpose": "limitation",
+      "term": "다툼 있는 채권의 정산",
+      "reason": "12-call budget: one core and one limitation list per hypothesis"
+    }
+  ]
+}
