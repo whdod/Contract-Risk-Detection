@@ -43,7 +43,7 @@ module.exports=async(req,res)=>{
   if(b.stage==='dispute'||b.stage==='dispute_flash'){
    // Fixed server-side model override for this protected synthetic comparison only.
    const comparisonEnv=b.stage==='dispute_flash'?{GEMINI_API_KEY:process.env.GEMINI_API_KEY,GEMINI_ANALYSIS_MODEL:'gemini-3.8-flash'}:process.env;
-   const r=await generateSyntheticJson({provider:b.provider,...disputeFixture(),env:comparisonEnv,timeoutMs:b.stage==='dispute_flash'?50000:35000});
+   const r=await generateSyntheticJson({provider:b.provider,...disputeFixture(),env:comparisonEnv,timeoutMs:b.stage==='dispute_flash'||b.provider==='openai'?50000:35000,strictOpenaiDispute:b.provider==='openai'});
    let checked;try{checked=validateDisputeFixture(r.value)}catch(e){return res.status(422).json({status:'schema_rejected',provider:b.provider,stage:b.stage,model:r.model??r.requestedModel,ms:r.ms,usage:r.usage,error:'DISPUTE_SCHEMA_INVALID',diagnostic:e.message==='DISPUTE_SCHEMA_INVALID'?(e.diagnostic??{code:'UNKNOWN_VALIDATION_ERROR'}):{code:'INTERNAL_VALIDATOR_ERROR'},decisionAllowed:false,displayAllowed:false})}
    return res.status(200).json({status:'schema_pass',qualityStatus:Object.values(checked.qualityChecks).every(Boolean)?'fixture_checks_pass':'fixture_checks_failed',provider:b.provider,stage:b.stage,model:r.model??r.requestedModel,ms:r.ms,usage:r.usage,...checked});
   }
