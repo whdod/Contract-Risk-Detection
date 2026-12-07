@@ -633,7 +633,7 @@ el('localRead').onclick=async()=>{
  finally{if(local)try{await local.terminate()}catch{}if(id===gen){worker=null;busy=false;sync()}}
 };
 el('maskNext').onclick=confirmMask;el('maskEdit').onclick=()=>{if(!busy)editMask(true)};
-el('backStep').onclick=()=>{if(screen==='capture'){location.href='/';return}if(screen==='review'){if(!confirm('가림 화면으로 돌아가면 수정한 계약 내용은 지워져요. 계속할까요?'))return;invalidate();showStage('mask');editMask(false);return}if(confirm('현재 문서 작업을 종료할까요?'))clear()};
+el('backStep').onclick=()=>{if(screen==='capture'){location.href='/contract-guide.html';return}if(screen==='review'){if(!confirm('가림 화면으로 돌아가면 수정한 계약 내용은 지워져요. 계속할까요?'))return;invalidate();showStage('mask');editMask(false);return}if(confirm('현재 문서 작업을 종료할까요?'))clear()};
 el('closeStep').onclick=()=>{if(screen==='capture'||confirm('문서와 작업 내용을 지우고 홈으로 돌아갈까요?')){resetDoc();location.href='/'}};
 window.addEventListener('resize',()=>{if(screen==='review')fitClauseFields()});showStage('capture',false);sync();
 </script><script src="/easy-helper.js" defer></script></body></html>
