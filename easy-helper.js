@@ -7,11 +7,23 @@ function lookup(value,terms,sentences){
  const matches=terms.flatMap(([title,aliases,body])=>{const hit=[title,...aliases].map(norm).filter(t=>t.length>=2&&q.includes(t)).sort((a,b)=>b.length-a.length)[0];return hit?[{title,body,hit}]:[]}).sort((a,b)=>b.hit.length-a.hit.length);
  return matches.filter((m,i)=>!matches.slice(0,i).some(p=>p.hit.includes(m.hit))).slice(0,3).map(({title,body})=>({title,body}));
 }
+const inlineTerms=terms.flatMap(([title,aliases,body])=>[title,...aliases].filter(word=>!new Set(["보증금","계약금","임차인","임대인","집주인","세입자","문서 인식","가림 처리","계약 연장","밀린 세금","잔금"]).has(word)).map(word=>({word,title,body}))).sort((a,b)=>b.word.length-a.word.length);
+function splitTerms(value,entries){
+ const out=[];let cursor=0;
+ while(cursor<value.length){
+  let best=null,pos=value.length;
+  for(const entry of entries){const i=value.indexOf(entry.word,cursor);if(i!==-1&&(i<pos||(i===pos&&entry.word.length>(best?.word.length||0)))){best=entry;pos=i;}}
+  if(!best){out.push({text:value.slice(cursor)});break;}
+  if(pos>cursor)out.push({text:value.slice(cursor,pos)});
+  out.push({text:best.word,entry:best});cursor=pos+best.word.length;
+ }
+ return out;
+}
 const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
 const launcher=make('button','easy-helper-launcher');launcher.type='button';launcher.setAttribute('aria-label','쉬운 설명 도움말');launcher.setAttribute('aria-haspopup','dialog');launcher.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 0 1-8 8H5l1.6-3.4A8 8 0 1 1 20 11.5Z"/><path d="M9.5 9a2.5 2.5 0 0 1 5 .5c0 1.7-2.5 1.9-2.5 3.5m0 2.5h.01"/></svg><span>쉬운 설명</span>';
 const dialog=make('dialog','easy-helper-dialog');dialog.setAttribute('aria-label','쉬운 설명 도움말');
 const header=make('div','easy-helper-head'),heading=make('h2','','쉬운 설명'),close=make('button','easy-helper-close','×');close.type='button';close.setAttribute('aria-label','닫기');header.append(heading,close);
-const hint=make('p','easy-helper-hint','어려운 단어나 문장을 선택한 후 도움말을 눌러 보세요. 아래에서 용어를 직접 찾을 수도 있어요.');
+const hint=make('p','easy-helper-hint','파란 점선 밑줄이 있는 용어는 누르면 설명이 나와요. 문장을 선택하거나 아래에서 용어를 검색해도 돼요.');
 const input=make('input','easy-helper-search');input.type='search';input.placeholder='용어 검색 (예: 근저당권)';input.setAttribute('aria-label','용어 검색');input.autocomplete='off';input.maxLength=60;
 const results=make('div','easy-helper-results');results.setAttribute('aria-live','polite');
 const note=make('p','easy-helper-note','브라우저 내 용어 사전 · 외부 전송 없음. 개별 계약의 안전성이나 법적 효력을 판단하지 않아요.');
@@ -26,7 +38,23 @@ function readSelection(){if(dialog.open)return;const sel=window.getSelection();i
  const value=sel.toString().slice(0,600);if(!value.trim())return;matches=lookup(value,terms,sentences);hadSelection=true;launcher.classList.toggle('has-selection',matches.length>0);launcher.setAttribute('aria-label',matches.length?'선택한 내용 쉽게 설명':'선택한 내용 도움말');}
  document.addEventListener('selectionchange',readSelection);document.addEventListener('pointerdown',e=>{if(!dialog.open&&!launcher.contains(e.target))clearSelection();});
  launcher.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')e.preventDefault();});
- launcher.onclick=()=>{returnFocus=document.activeElement;input.value='';render(hadSelection?matches:terms.slice(0,4).map(([title,,body])=>({title,body})),hadSelection&&!matches.length);if(!dialog.open)dialog.showModal();close.focus();};
+ function showHelp(entries,trigger,missing=false){returnFocus=trigger||document.activeElement;input.value='';render(entries,missing);if(!dialog.open)dialog.showModal();close.focus();}
+ launcher.onclick=()=>showHelp(hadSelection?matches:terms.slice(0,4).map(([title,,body])=>({title,body})),launcher,hadSelection&&!matches.length);
+ const skipInline='button,a,input,textarea,select,option,label,[contenteditable],canvas,svg,script,style,code,pre,dialog,.easy-term,[role="button"],[role="link"],[aria-hidden="true"]';
+ function annotatePublic(root){
+  if(!root.isConnected)return;
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(node){const p=node.parentElement;return p&&node.nodeValue.trim()&&!p.closest(skipInline)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
+  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  for(const node of nodes){const chunks=splitTerms(node.nodeValue,inlineTerms);if(!chunks.some(p=>p.entry))continue;const frag=document.createDocumentFragment();
+   for(const chunk of chunks){if(!chunk.entry){frag.append(document.createTextNode(chunk.text));continue;}
+    const btn=make('button','easy-term',chunk.text);btn.type='button';btn.setAttribute('aria-label',chunk.text+' 쉽게 설명');btn.setAttribute('aria-haspopup','dialog');
+    btn.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const sel=window.getSelection();if(sel&&!sel.isCollapsed&&sel.toString().trim().length>1)return;showHelp([{title:chunk.entry.title,body:chunk.entry.body}],btn);});frag.append(btn);}
+   node.replaceWith(frag);
+  }
+ }
+ const publicRoots=[...document.querySelectorAll('[data-easy-public]')];
+ for(const root of publicRoots){annotatePublic(root);const observer=new MutationObserver(records=>{if(records.some(r=>[...r.addedNodes].some(n=>n.nodeType===Node.TEXT_NODE||n.nodeType===Node.ELEMENT_NODE&&!n.matches('.easy-term'))))annotatePublic(root);});observer.observe(root,{childList:true,subtree:true,characterData:true});}
+
  input.addEventListener('input',()=>{const q=norm(input.value);if(!q){render(terms.slice(0,4).map(([title,,body])=>({title,body})));return;}const list=terms.filter(([t,a])=>[t,...a].some(x=>norm(x).includes(q))).slice(0,8).map(([title,,body])=>({title,body}));render(list,true);});
  close.onclick=()=>dialog.close();dialog.addEventListener('close',()=>{input.value='';results.replaceChildren();clearSelection();if(returnFocus?.isConnected&&returnFocus!==document.body)returnFocus.focus({preventScroll:true});else launcher.focus({preventScroll:true});});
  // A native modal is already a top-layer element; the result modal has its own plain-language control.

@@ -13,3 +13,8 @@ body:has(.easy-helper-launcher) .checklist-page,body:has(.easy-helper-launcher) 
 .easy-helper-search{width:100%;min-height:46px;font:inherit;font-size:16px;border:1px solid #d6dde7;border-radius:7px;padding:10px 12px;margin:0 0 12px}.easy-helper-entry{padding:12px 0}.easy-helper-entry+.easy-helper-entry{border-top:1px solid #edf0f4}.easy-helper-entry h3{font-size:16px;font-weight:650;margin:0 0 6px}.easy-helper-entry p{margin:0;font-size:15px;line-height:1.65}.easy-helper-note{font-size:12px;color:#526174;margin:16px 0 0}
 [data-easy-public] .detail-column p,[data-easy-public] .item-title{-webkit-user-select:text;user-select:text}
 @media(max-width:600px){.easy-helper-dialog{position:fixed;inset:auto 0 0;width:100%;max-width:none;margin:0;border-radius:16px 16px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom))}.easy-helper-launcher{right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}}
+
+/* Tap-to-explain: only curated terms on public reading surfaces. */
+button.easy-term{display:inline;min-height:0;min-width:0;padding:0;margin:0;border:0;border-radius:0;background:transparent;color:#2563eb;font:inherit;font-weight:inherit;line-height:inherit;text-decoration-line:underline;text-decoration-style:dotted;text-decoration-color:#2563eb;text-decoration-thickness:1.5px;text-underline-offset:3px;vertical-align:baseline;cursor:pointer;white-space:normal;-webkit-user-select:text;user-select:text;touch-action:manipulation}
+button.easy-term:hover{color:#1747a0}button.easy-term:focus-visible{outline:2px solid #2563eb;outline-offset:2px;border-radius:2px}
+@media(pointer:coarse){button.easy-term{padding-block:3px;margin-block:-3px;text-underline-offset:4px;}}

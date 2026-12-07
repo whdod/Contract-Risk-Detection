@@ -1050,106 +1050,58 @@
     "bytes": 40566,
     "examples": {
       "3-3": {
-        "good": "물자국이나 곰팡이가 보이지 않는 벽 모서리",
         "bad": "검은 곰팡이와 누수 흔적이 보이는 모서리",
         "tip": "겉으로 깨끗해도 습기나 숨은 누수는 별도로 확인하세요.",
-        "images": [
-          {
-            "src": "/assets/visit-wall-good.webp",
-            "width": 229,
-            "height": 106
-          },
-          {
-            "src": "/assets/visit-wall-bad.webp",
-            "width": 215,
-            "height": 106
-          }
-        ]
+        "image": {
+          "src": "/assets/visit-wall-bad.webp",
+          "width": 215,
+          "height": 106
+        }
       },
       "3-0": {
-        "good": "낮에 자연광이 들어오는 창",
         "bad": "외부 벽에 가려 빛이 부족한 창",
         "tip": "환기는 창문을 직접 열어 확인하세요.",
-        "images": [
-          {
-            "src": "/assets/visit-light-good.webp",
-            "width": 233,
-            "height": 106
-          },
-          {
-            "src": "/assets/visit-light-bad.webp",
-            "width": 225,
-            "height": 106
-          }
-        ]
+        "image": {
+          "src": "/assets/visit-light-bad.webp",
+          "width": 225,
+          "height": 106
+        }
       },
       "3-7": {
-        "good": "물이 고르게 나오는 샤워기",
         "bad": "물이 약하게 나오는 샤워기",
         "tip": "온수와 배수 상태도 직접 확인하세요.",
-        "images": [
-          {
-            "src": "/assets/visit-water-good.webp",
-            "width": 230,
-            "height": 106
-          },
-          {
-            "src": "/assets/visit-water-bad.webp",
-            "width": 214,
-            "height": 106
-          }
-        ]
+        "image": {
+          "src": "/assets/visit-water-bad.webp",
+          "width": 214,
+          "height": 106
+        }
       },
       "3-8": {
-        "good": "온도가 표시되는 조절기",
         "bad": "오류가 표시되는 조절기",
         "tip": "표시만으로 정상 작동을 판단할 수 없어요. 실제 난방·온수를 확인하세요.",
-        "images": [
-          {
-            "src": "/assets/visit-boiler-good.webp",
-            "width": 233,
-            "height": 105
-          },
-          {
-            "src": "/assets/visit-boiler-bad.webp",
-            "width": 224,
-            "height": 105
-          }
-        ]
+        "image": {
+          "src": "/assets/visit-boiler-bad.webp",
+          "width": 224,
+          "height": 105
+        }
       },
       "3-6": {
-        "good": "작동 중인 세탁기 예시",
         "bad": "오류 코드가 표시된 세탁기",
         "tip": "직접 작동시켜 보고 수리 책임도 확인하세요.",
-        "images": [
-          {
-            "src": "/assets/visit-washer-good.webp",
-            "width": 231,
-            "height": 131
-          },
-          {
-            "src": "/assets/visit-washer-bad.webp",
-            "width": 215,
-            "height": 131
-          }
-        ]
+        "image": {
+          "src": "/assets/visit-washer-bad.webp",
+          "width": 215,
+          "height": 131
+        }
       },
       "3-2": {
-        "good": "구획과 공간이 확보된 주차장",
         "bad": "도로에 차량이 빽빽하게 주차된 모습",
         "tip": "주차 가능 여부와 추가 비용은 직접 확인하세요.",
-        "images": [
-          {
-            "src": "/assets/visit-parking-good.webp",
-            "width": 232,
-            "height": 100
-          },
-          {
-            "src": "/assets/visit-parking-bad.webp",
-            "width": 224,
-            "height": 100
-          }
-        ]
+        "image": {
+          "src": "/assets/visit-parking-bad.webp",
+          "width": 224,
+          "height": 100
+        }
       }
     },
     "notIncluded": [
@@ -1221,7 +1173,7 @@
         "bytes": 7284
       }
     },
-    "display": "독립 img 요소, 고유 width/height, lazy loading, height auto, PC 438px 이내 2열, 모바일 가용 폭 2열. 배경 스프라이트 및 고정 2:1 비율 제거.",
+    "display": "주의 이미지 1장만 표시. 원본 비율 유지, 작은 원본의 과도한 확대 방지. 사진은 계약 판단이나 성능 보증이 아닌 점검 참고 예시.",
     "gitBlobs": {
       "assets/visit-wall-good.webp": "473580e87b81af2aa9757a07b46c09a33d92d0c5",
       "assets/visit-wall-bad.webp": "8eb5a35926cbcfd7fe611c26c7b6c2c6abdf82e8",
@@ -1235,6 +1187,14 @@
       "assets/visit-washer-bad.webp": "38f7513190eaa945a6dd7ece9c0e3e1406700f0d",
       "assets/visit-parking-good.webp": "60460225b50c2b9fbbaeb92d29dc9eeb454db577",
       "assets/visit-parking-bad.webp": "7db3605f566da600245a295a9c49bf3215fef11a"
-    }
+    },
+    "previousDisplay": "독립 img 요소, 고유 width/height, lazy loading, height auto, PC 438px 이내 2열, 모바일 가용 폭 2열. 배경 스프라이트 및 고정 2:1 비율 제거."
+  },
+  "easyHelperPolicy": {
+    "date": "2026-12-07",
+    "mode": "공개 안내 영역의 사전 등록 용어 파란 점선 밑줄 + 터치/클릭 설명. PC 선택 및 검색 유지. 기존 로컬 용어 사전 재사용.",
+    "scope": "data-easy-public만; 버튼/링크/입력/계약 원문 OCR·개인정보 영역 제외. 동적 체크리스트 MutationObserver 적용.",
+    "validation": "순수 텍스트 분리 및 정적 검사. 모바일 실기기 QA 및 법률 전문가 검토 미수행.",
+    "apiCost": 0
   }
 }
