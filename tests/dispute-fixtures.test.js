@@ -16,3 +16,10 @@ x=copy();x.cases[0].trigger=['S2-2'];checkDiagnostic(x,'cases[0].trigger','INVAL
 x=copy();x.cases[0].trigger.push('S1-1');checkDiagnostic(x,'cases[0]','SOURCE_ASSIGNED_TO_MULTIPLE_ROLES');
 x=copy();x.hypotheses[0].stepEvidence[0].stepIndex=1;checkDiagnostic(x,'hypotheses[0].stepEvidence[1].stepIndex','DUPLICATE_STEP_INDEX');
 x=copy();x.hypotheses[0].stepEvidence.pop();checkDiagnostic(x,'hypotheses[0].stepEvidence','ARRAY_LENGTH_MISMATCH');
+
+x=copy();x.hypotheses[1].stepEvidence=[];
+const expanded=v(x);assert.ok(Object.values(expanded.qualityChecks).every(Boolean));assert.equal(expanded.normalizations.length,1);assert.deepEqual(expanded.assessments.hypotheses[1].stepEvidence,ideal.hypotheses[1].stepEvidence);assert.deepEqual(x.hypotheses[1].stepEvidence,[]);
+x=copy();x.hypotheses[0].stepEvidence=[];checkDiagnostic(x,'hypotheses[0].stepEvidence','ARRAY_LENGTH_MISMATCH');
+for(const field of ['supportCaseIds','partialCaseIds','limitingCaseIds','preventionIds']){x=copy();x.hypotheses[1].stepEvidence=[];x.hypotheses[1][field]=[field==='preventionIds'?'P1':'S1'];checkDiagnostic(x,'hypotheses[1].stepEvidence','ARRAY_LENGTH_MISMATCH')}
+x=copy();x.hypotheses[1].stepEvidence=[];x.hypotheses[1].status='supported_with_limits';checkDiagnostic(x,'hypotheses[1].stepEvidence','ARRAY_LENGTH_MISMATCH');
+x=copy();x.hypotheses[1].stepEvidence.pop();checkDiagnostic(x,'hypotheses[1].stepEvidence','ARRAY_LENGTH_MISMATCH');
