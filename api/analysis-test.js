@@ -2,6 +2,7 @@
 const {createHash,timingSafeEqual}=require('node:crypto');
 const {generateSyntheticJson,checkGeminiModel,pingGemini}=require('../lib/analysis-provider');
 const {fixture,validateFixtureOutput}=require('../lib/analysis-fixtures');
+const {priorityFixture,validatePriorityFixture}=require('../lib/risk-priority-fixtures');
 const hash=s=>createHash('sha256').update(s).digest();
 let times=[];
 module.exports=async(req,res)=>{
@@ -12,7 +13,7 @@ module.exports=async(req,res)=>{
  if(!access||access.length<20)return fail(503,'TEST_ACCESS_NOT_CONFIGURED');
  if(typeof supplied!=='string'||supplied.length>256||!timingSafeEqual(hash(supplied),hash(access)))return fail(401,'INVALID_ACCESS_CODE');
  if(req.headers['sec-fetch-site']&&req.headers['sec-fetch-site']!=='same-origin')return fail(403,'SAME_ORIGIN_REQUIRED');
- const b=req.body;if(!b||Object.keys(b).length!==2||!['openai','gemini'].includes(b.provider)||!['connection','ping','issue','evaluation','scenario'].includes(b.stage)||(['connection','ping'].includes(b.stage)&&b.provider!=='gemini'))return fail(400,'INVALID_TEST_OPTIONS');
+ const b=req.body;if(!b||Object.keys(b).length!==2||!['openai','gemini'].includes(b.provider)||!['connection','ping','issue','evaluation','scenario','priority'].includes(b.stage)||(['connection','ping','priority'].includes(b.stage)&&b.provider!=='gemini'))return fail(400,'INVALID_TEST_OPTIONS');
  const now=Date.now();times=times.filter(t=>now-t<60000);if(times.length>=6)return fail(429,'TEST_RATE_LIMIT');times.push(now);
  try{
   if(b.stage==='connection'){
@@ -22,6 +23,11 @@ module.exports=async(req,res)=>{
    const r=await pingGemini();
    const ok=r.ok;
    return res.status(ok?200:422).json({status:ok?'ping_pass':'ping_unexpected',provider:b.provider,stage:b.stage,model:r.model??r.requestedModel,ms:r.ms,usage:r.usage,decisionAllowed:false});
+  }
+  if(b.stage==='priority'){
+   const r=await generateSyntheticJson({provider:'gemini',...priorityFixture()});
+   let checked;try{checked=validatePriorityFixture(r.value)}catch(e){return res.status(422).json({status:'schema_rejected',provider:b.provider,stage:b.stage,model:r.model??r.requestedModel,ms:r.ms,usage:r.usage,error:/^PRIORITY_[A-Z_]+$/.test(e.message)?e.message:'VALIDATION_FAILED',decisionAllowed:false})}
+   return res.status(200).json({status:'schema_pass',qualityStatus:Object.values(checked.qualityChecks).every(x=>x===true)?'fixture_checks_pass':'fixture_checks_failed',qualityChecks:checked.qualityChecks,provider:b.provider,stage:b.stage,model:r.model??r.requestedModel,ms:r.ms,usage:r.usage,details:checked,decisionAllowed:false,notice:'가상 후보 비교 시험. 실제 검색/법적 근거 또는 발생 확률 검증이 아님.'});
   }
   const p=fixture(b.stage),r=await generateSyntheticJson({provider:b.provider,...p});
   let checked;try{checked=validateFixtureOutput(b.stage,r.value)}catch(e){return res.status(422).json({status:'schema_rejected',provider:b.provider,stage:b.stage,model:r.model??r.requestedModel,ms:r.ms,usage:r.usage,error:/^(ISSUE|SEARCH|EVALUATION|SCENARIO|AI_FIXTURE)_[A-Z_]+$/.test(e.message)?e.message:'VALIDATION_FAILED',decisionAllowed:false})}
