@@ -2,7 +2,7 @@
   "openai_hypothesis_search": {
     "status": "hypothesis_search_completed",
     "ms": 2494,
-    "source": "test11-sol-result-2026-12-07.json",
+    "source": "test11-sol-result.json",
     "checks": {
       "allGeneratedHypothesesLinked": true,
       "coreAndLimitationAttempted": true,
@@ -1553,7 +1553,6 @@
             "match": "exact_tokens_and_normalized_court"
           },
           "status": "retrieved",
-          "retrievedAt": "2026-12-07T09:19:29.349Z",
           "applicability": "not_determined",
           "relevance": "not_evaluated",
           "bodyLength": 3560,
@@ -1588,7 +1587,6 @@
             "match": "exact_tokens_and_normalized_court"
           },
           "status": "retrieved",
-          "retrievedAt": "2026-12-07T09:19:29.396Z",
           "applicability": "not_determined",
           "relevance": "not_evaluated",
           "bodyLength": 11509,
@@ -1623,7 +1621,6 @@
             "match": "exact_tokens_and_normalized_court"
           },
           "status": "retrieved",
-          "retrievedAt": "2026-12-07T09:19:29.536Z",
           "applicability": "not_determined",
           "relevance": "not_evaluated",
           "bodyLength": 16445,
@@ -1658,7 +1655,6 @@
             "match": "exact_tokens_and_normalized_court"
           },
           "status": "retrieved",
-          "retrievedAt": "2026-12-07T09:19:29.923Z",
           "applicability": "not_determined",
           "relevance": "not_evaluated",
           "bodyLength": 43416,
@@ -1694,7 +1690,6 @@
             "match": "exact_tokens_and_normalized_court"
           },
           "status": "retrieved",
-          "retrievedAt": "2026-12-07T09:19:29.349Z",
           "applicability": "not_determined",
           "relevance": "not_evaluated",
           "bodyLength": 3224,
@@ -1729,7 +1724,6 @@
             "match": "exact_tokens_and_normalized_court"
           },
           "status": "retrieved",
-          "retrievedAt": "2026-12-07T09:19:29.358Z",
           "applicability": "not_determined",
           "relevance": "not_evaluated",
           "bodyLength": 2592,

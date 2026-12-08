@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict');
 const {buildReplay,runHypothesisSearch}=require('../lib/hypothesis-search-test');
-const source=require('../docs/test-fixtures/test11-sol-result-2026-12-07.json').openai_hypothesis;
+const source=require('../docs/test-fixtures/test11-sol-result.json').openai_hypothesis;
 const {specs}=require('../docs/test-fixtures/test12-search-replay-v1.json');
 const {retrievePrecedents}=require('../lib/precedent-retrieval');
 const {validateSearchPlan}=require('../lib/legal-issue-plan');

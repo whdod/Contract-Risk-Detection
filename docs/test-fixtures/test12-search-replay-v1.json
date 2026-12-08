@@ -1,6 +1,6 @@
 {
   "version": "test12-v1",
-  "source": "test11-sol-result-2026-12-07.json",
+  "source": "test11-sol-result.json",
   "synthetic": true,
   "specs": [
     {
