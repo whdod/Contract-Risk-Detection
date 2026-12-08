@@ -1,0 +1,130 @@
+{
+  "mode": "sparse_tfidf_keyword_rrf",
+  "corpusSize": 34,
+  "paidCalls": 0,
+  "checks": {
+    "nonempty": true,
+    "exclusion": true,
+    "publicationBlocked": true,
+    "deterministic": true
+  },
+  "samples": [
+    {
+      "terms": [
+        "전입신고",
+        "대항력"
+      ],
+      "results": [
+        {
+          "id": 17,
+          "title": "주택임대차보호법",
+          "article": "제3조",
+          "keyword": 5,
+          "cosine": 0.195
+        },
+        {
+          "id": 41,
+          "title": "주택임대차보호법",
+          "article": "제3조의3",
+          "keyword": 1,
+          "cosine": 0.078
+        },
+        {
+          "id": 18,
+          "title": "주택임대차보호법",
+          "article": "제3조의2",
+          "keyword": 0,
+          "cosine": 0.013
+        }
+      ]
+    },
+    {
+      "terms": [
+        "수선",
+        "임대인"
+      ],
+      "results": [
+        {
+          "id": 16,
+          "title": "민법",
+          "article": "제623조",
+          "keyword": 7,
+          "cosine": 0.313
+        },
+        {
+          "id": 19,
+          "title": "주택임대차보호법",
+          "article": "제3조의7",
+          "keyword": 4,
+          "cosine": 0.118
+        },
+        {
+          "id": 46,
+          "title": "민법",
+          "article": "제624조",
+          "keyword": 4,
+          "cosine": 0.18
+        }
+      ]
+    },
+    {
+      "terms": [
+        "위약금",
+        "손해배상"
+      ],
+      "results": [
+        {
+          "id": 42,
+          "title": "민법",
+          "article": "제393조",
+          "keyword": 4,
+          "cosine": 0.318
+        },
+        {
+          "id": 39,
+          "title": "민법",
+          "article": "제390조",
+          "keyword": 4,
+          "cosine": 0.272
+        },
+        {
+          "id": 38,
+          "title": "민법",
+          "article": "제398조",
+          "keyword": 2,
+          "cosine": 0.308
+        }
+      ]
+    },
+    {
+      "terms": [
+        "보증금",
+        "반환"
+      ],
+      "results": [
+        {
+          "id": 18,
+          "title": "주택임대차보호법",
+          "article": "제3조의2",
+          "keyword": 5,
+          "cosine": 0.117
+        },
+        {
+          "id": 20,
+          "title": "주택임대차보호법",
+          "article": "제4조",
+          "keyword": 2,
+          "cosine": 0.121
+        },
+        {
+          "id": 24,
+          "title": "주택임대차보호법",
+          "article": "제7조",
+          "keyword": 1,
+          "cosine": 0.127
+        }
+      ]
+    }
+  ],
+  "notice": "Ranking functionality only; relevance and legal applicability are not evaluated."
+}
