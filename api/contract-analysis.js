@@ -5,7 +5,7 @@ const codes=new Set(['INPUT_INVALID','PRIVACY_REVIEW_REQUIRED','BUDGET_EXHAUSTED
 const categories=new Set(['billing_or_quota','model_access','organization_verification','authentication','output_format','reasoning_config','request_parameter','rate_limit','unknown']);
 module.exports=async(req,res)=>{
  protect(res);
- const a=authorize(req);if(a)return res.status(a).json({error:'접근 코드 또는 실행 환경을 확인해 주세요.'});
+ const a=authorize(req);if(a)return res.status(a).json({error:'요청 방식 또는 서비스 실행 환경을 확인해 주세요.'});
  try{return res.status(200).json(await analyzeContract(req.body))}
  catch(e){
   const raw=e?.message,m=codes.has(raw)||/^AI_HTTP_[45]\d{2}$/.test(raw||'')?raw:'INTERNAL_REVIEW_ERROR';

@@ -16,7 +16,7 @@ function readResult(image){
 module.exports=async function(req,res){
  protect(res);
  const fail=(status,message)=>res.status(status).json({error:message});
- const auth=authorize(req);if(auth)return fail(auth,'접근 코드 또는 실행 환경을 확인해 주세요.');
+ const auth=authorize(req);if(auth)return fail(auth,'요청 방식 또는 서비스 실행 환경을 확인해 주세요.');
  const secret=process.env.CLOVA_OCR_SECRET_KEY,invoke=process.env.CLOVA_OCR_INVOKE_URL;
  if(!secret||!invoke)return fail(503,'OCR 실행 환경이 설정되지 않았습니다.');
  let url;try{url=new URL(invoke);}catch{return fail(503,'OCR URL 설정 오류');}

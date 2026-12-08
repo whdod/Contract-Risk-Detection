@@ -3,10 +3,13 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const {analyzeContract,normalizeInput}=require('../lib/private-contract-analysis');
 const {authorize}=require('../lib/private-review-guard');
-test('auth and pre-redacted consent are mandatory',()=>{
- const env={OCR_TEST_ACCESS_CODE:'a'.repeat(20)};
- assert.equal(authorize({method:'POST',headers:{origin:'https://contract-risk-detection.vercel.app','x-ocr-test-code':'wrong'}},env),401);
- assert.equal(authorize({method:'POST',headers:{origin:'https://example.com','x-ocr-test-code':'a'.repeat(20)}},env),403);
+test('public review requires same-origin JSON POST and pre-redacted consent',()=>{
+ const headers={origin:'https://contract-risk-detection.vercel.app','content-type':'application/json','sec-fetch-site':'same-origin'};
+ assert.equal(authorize({method:'POST',headers},{}),0);
+ assert.equal(authorize({method:'POST',headers:{...headers,origin:'https://example.com'}},{}),403);
+ assert.equal(authorize({method:'POST',headers:{...headers,'sec-fetch-site':'cross-site'}},{}),403);
+ assert.equal(authorize({method:'GET',headers},{}),405);
+ assert.equal(authorize({method:'POST',headers:{...headers,'content-type':'text/plain'}},{}),415);
  assert.throws(()=>normalizeInput({general:'성명: 홍길동',special:'',redactedConfirmed:true,externalConsent:true}));
 });
 test('document-specific analysis with bounded mock dependencies',async()=>{
