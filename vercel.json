@@ -21,5 +21,13 @@
         }
       ]
     }
-  ]
+  ],
+  "functions": {
+    "api/clova-ocr.js": {
+      "maxDuration": 60
+    },
+    "api/contract-analysis.js": {
+      "maxDuration": 120
+    }
+  }
 }
